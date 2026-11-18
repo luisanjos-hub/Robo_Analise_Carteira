@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Radar Carteira OMs da Manutenção</title>
-<style>:root{--card:rgba(8,26,54,.72);--neon:#22d3ee;--neon2:#3b82f6;--verde:#22c55e;--amarelo:#facc15;--laranja:#f97316;--cinza:#8aa4c8;--borda:rgba(34,211,238,.28);--txt:#e6f1ff;--txt2:#a9c1e0}
+<style>:root{--cF:#BB133E;--cP:#FFC000;--cS:#69BE28;--card:rgba(8,26,54,.72);--neon:#22d3ee;--neon2:#3b82f6;--verde:#22c55e;--amarelo:#facc15;--laranja:#f97316;--cinza:#8aa4c8;--borda:rgba(34,211,238,.28);--txt:#e6f1ff;--txt2:#a9c1e0}
 *{box-sizing:border-box}
 html{background:#020814}html,body{min-height:100%}
 body{margin:0;font-family:"Segoe UI",system-ui,Arial,sans-serif;color:var(--txt);font-size:14px;background:
@@ -70,8 +70,8 @@ button:disabled{background:#1e2f4a;color:#5d7598;box-shadow:none;cursor:not-allo
 button.sec{background:rgba(34,211,238,.05);color:var(--neon);border:1px solid var(--neon);box-shadow:none}
 button.sec:hover{background:rgba(34,211,238,.14)}
 .barraAcoes{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
-.checks{display:flex;gap:18px;flex-wrap:wrap;font-size:12.5px;color:var(--txt2)}
-.checks label{display:flex;align-items:center;gap:6px;cursor:pointer}
+.checks{display:flex;gap:22px;flex-wrap:wrap;font-size:12.5px;color:var(--txt2)}
+.checks label{display:flex;align-items:center;gap:7px;cursor:pointer}
 .checks input{accent-color:#22d3ee;width:16px;height:16px}
 .ok{color:#4ade80;font-weight:600;font-size:12.5px;margin-top:10px}
 .erro{color:#fb7185;font-size:12.5px}
@@ -85,25 +85,31 @@ button.sec:hover{background:rgba(34,211,238,.14)}
 .kpi.amarelo::after{background:var(--amarelo);box-shadow:0 0 12px var(--amarelo)}
 .kpi.laranja::after{background:var(--laranja);box-shadow:0 0 12px var(--laranja)}
 .kpi.cinza::after{background:#64748b}
+.kpi.cf::after{background:var(--cF);box-shadow:0 0 12px var(--cF)}.kpi.cp::after{background:var(--cP);box-shadow:0 0 12px var(--cP)}.kpi.cs::after{background:var(--cS);box-shadow:0 0 12px var(--cS)}
 .kpiValor{display:block;font-size:28px;font-weight:800;color:#fff;text-shadow:0 0 14px rgba(34,211,238,.35)}
 .kpiRot{font-size:11px;color:var(--txt2);text-transform:uppercase;letter-spacing:.8px}
 .nota{color:var(--txt2);font-size:11.5px;margin:0 0 14px}
-.abas{display:flex;gap:6px;flex-wrap:wrap;border-bottom:1px solid var(--borda);margin-bottom:18px}
-.abaBtn{background:transparent;border:1px solid transparent;border-bottom:0;border-radius:10px 10px 0 0;color:var(--txt2);box-shadow:none;padding:10px 18px}
-.abaBtn:hover{background:rgba(34,211,238,.06);color:var(--txt);box-shadow:none}
-.abaBtn.ativa{background:rgba(34,211,238,.12);border-color:var(--borda);color:var(--neon);text-shadow:0 0 8px rgba(34,211,238,.6)}
+/* Abas de resultado: largas, ocupando toda a linha */
+.abas{display:flex;gap:10px;width:100%;border-bottom:1px solid var(--borda);margin-bottom:18px}
+.abaBtn{flex:1 1 0;min-width:0;text-align:center;white-space:normal;line-height:1.3;
+ background:rgba(34,211,238,.03);border:1px solid var(--borda);border-bottom:0;border-radius:12px 12px 0 0;
+ color:var(--txt2);box-shadow:none;padding:14px 18px;font-size:13.5px;letter-spacing:.4px}
+.abaBtn:hover{background:rgba(34,211,238,.08);color:var(--txt);box-shadow:none}
+.abaBtn.ativa{background:linear-gradient(180deg,rgba(34,211,238,.22),rgba(34,211,238,.06));border-color:var(--neon);color:var(--neon);
+ text-shadow:0 0 8px rgba(34,211,238,.6);box-shadow:0 -4px 18px rgba(34,211,238,.18)}
+.abaBtn[style*="none"]{display:none}
 .tabWrap{overflow:auto;max-height:560px;border:1px solid var(--borda);border-radius:12px;background:rgba(2,10,24,.6)}
 table.tab{border-collapse:collapse;width:100%;font-size:12.3px}
 table.tab th{position:sticky;top:0;background:#0a2347;color:var(--neon);padding:9px 10px;text-align:left;border-bottom:1px solid var(--neon);white-space:nowrap;z-index:2;font-size:11.5px;letter-spacing:.5px;text-transform:uppercase}
-table.tab td{padding:7px 10px;border-bottom:1px solid rgba(34,211,238,.08);vertical-align:top;max-width:320px}
+table.tab td{padding:7px 10px;border-bottom:1px solid rgba(34,211,238,.08);vertical-align:top;max-width:320px;min-width:90px}
+table.tab td.larga{min-width:240px}table.tab th{white-space:nowrap}
 table.tab tr:hover td{background:rgba(34,211,238,.06)}
 td.num{text-align:right;white-space:nowrap}
-table.tab td{min-width:90px}table.tab td:last-child,table.tab td:nth-child(2){min-width:240px}
 tr.total td{font-weight:700;background:rgba(34,211,238,.1)}
 .tag{padding:3px 9px;border-radius:20px;font-size:11px;font-weight:700;white-space:nowrap;border:1px solid}
-.tag.forte{background:rgba(34,197,94,.12);color:#4ade80;border-color:rgba(74,222,128,.5)}
-.tag.provavel{background:rgba(250,204,21,.1);color:#fde047;border-color:rgba(253,224,71,.45)}
-.tag.sem{background:rgba(148,163,184,.1);color:#cbd5e1;border-color:rgba(148,163,184,.35)}
+.tag.forte{background:var(--cF);color:#fff;border-color:var(--cF)}
+.tag.provavel{background:var(--cP);color:#1a1a1a;border-color:var(--cP)}
+.tag.sem{background:var(--cS);color:#0b1a05;border-color:var(--cS)}
 .filtros{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end;margin-bottom:12px}
 .filtros label.mini{min-width:190px;margin:0}
 .pag{margin-top:10px;font-size:12.5px;color:var(--txt2)}
@@ -119,16 +125,91 @@ textarea{width:100%;min-height:130px;font-family:Consolas,monospace;font-size:12
 .dica code{color:var(--neon)}
 .param{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:16px}
 footer{text-align:center;color:var(--txt2);font-size:11.5px;padding:10px 0 30px}
+
+body{padding-left:250px}
+.lateral{position:fixed;left:0;top:0;bottom:0;width:250px;z-index:20;padding:20px 14px;display:flex;flex-direction:column;gap:6px;
+ background:linear-gradient(180deg,rgba(4,18,40,.97),rgba(2,10,24,.97));border-right:1px solid var(--borda);box-shadow:4px 0 24px rgba(0,0,0,.4)}
+.lateral .marca{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--neon);padding:4px 10px 16px;border-bottom:1px solid var(--borda);margin-bottom:10px;line-height:1.5}
+.lateral .marca b{display:block;color:#fff;font-size:15px;letter-spacing:1px}
+.navGrupo{font-size:10.5px;letter-spacing:1.5px;text-transform:uppercase;color:var(--txt2);padding:12px 10px 4px}
+.navItem{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:transparent;border:1px solid transparent;box-shadow:none;color:var(--txt2);padding:11px 12px;border-radius:10px;font-weight:600;font-size:12.8px;letter-spacing:.2px;line-height:1.3}
+.navItem svg{flex:0 0 18px;width:18px;height:18px}
+.navItem:hover{background:rgba(34,211,238,.08);color:var(--txt);box-shadow:none;filter:none}
+.navItem.ativo{background:linear-gradient(90deg,rgba(34,211,238,.22),rgba(34,211,238,.04));border-color:var(--borda);color:var(--neon);text-shadow:0 0 8px rgba(34,211,238,.5)}
+.navItem.desab{opacity:.38;cursor:not-allowed}
+@media(max-width:900px){body{padding-left:0}.lateral{position:static;width:auto;flex-direction:row;flex-wrap:wrap}.lateral .marca,.navGrupo{display:none}.navItem{width:auto}}
+.tituloGuia{font-size:20px;margin:6px 0 4px;font-weight:800;letter-spacing:.5px}
+.tituloGuia span{background:linear-gradient(90deg,#22d3ee,#60a5fa);-webkit-background-clip:text;background-clip:text;color:transparent}
+.subGuia{color:var(--txt2);font-size:12.5px;margin:0 0 18px}
+.gradeAnalise{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:18px}.gradeAnalise>.cartao{min-width:0}
+@media(max-width:1200px){.gradeAnalise{grid-template-columns:1fr}}
+.cartao.mini{padding:16px 18px}
+.tituloGraf{margin:0 0 14px;font-size:13px;letter-spacing:1px;text-transform:uppercase;color:var(--neon)}
+.roscaWrap{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+.roscaSvg{width:250px;height:250px;filter:drop-shadow(0 0 14px rgba(34,211,238,.18))}
+.roscaTot{fill:#fff;font-size:28px;font-weight:800}
+.roscaSub{fill:var(--txt2);font-size:11px;letter-spacing:2px;text-transform:uppercase}
+.rotRosca{fill:#04122a;font-size:11px;font-weight:800}
+.legenda{display:flex;flex-direction:column;gap:9px;min-width:220px;flex:1}
+.legenda.horiz{flex-direction:row;gap:18px;margin-bottom:8px}
+.legItem{display:flex;align-items:center;gap:8px;font-size:12.5px}
+.legItem i{width:12px;height:12px;border-radius:3px;flex:0 0 12px}
+.legItem span{flex:1;color:var(--txt2)}
+.legItem b{color:#fff;min-width:50px;text-align:right}
+.legItem em{font-style:normal;color:var(--txt2);min-width:48px;text-align:right}
+.tabPlan td{min-width:0!important;max-width:none}.tabPlan td:first-child{min-width:140px!important}.tabPlan th{white-space:normal}
+.barraTot{position:relative;min-width:90px;height:20px;display:flex;align-items:center;justify-content:flex-end}
+.barraTot span{position:absolute;left:0;top:3px;bottom:3px;border-radius:4px;background:linear-gradient(90deg,rgba(34,211,238,.15),rgba(34,211,238,.45))}
+.barraTot b{position:relative;padding-right:4px}
+.colWrap{overflow-x:auto;border:1px solid var(--borda);border-radius:12px;background:rgba(2,10,24,.5);padding:8px 4px}
+.colSvg .grade{stroke:rgba(34,211,238,.12)}
+.colSvg .eixo{fill:var(--txt2);font-size:11px}
+.colSvg .rotCol{fill:#04122a;font-size:11px;font-weight:800}
+.vazio{color:var(--txt2);font-size:13px;padding:18px;text-align:center;border:1px dashed var(--borda);border-radius:12px}
+
+.painelFiltros{background:linear-gradient(160deg,rgba(10,35,70,.85),rgba(4,16,36,.85));border:1px solid var(--borda);border-radius:14px;padding:14px 16px;margin-bottom:18px}
+.pfTopo{display:flex;align-items:center;gap:14px;margin-bottom:6px;flex-wrap:wrap}
+.pfTit{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--neon);font-weight:700}
+.pfCont{font-size:12px;color:var(--txt2);flex:1}
+button.mini2{padding:6px 12px;font-size:11.5px}
+.pfGrade{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px 14px;align-items:end}
+.pfGrade label.mini{margin:0}
+.faixaBox{display:flex;flex-direction:column;gap:4px;padding:8px 10px;border:1px solid var(--borda);border-radius:10px;background:rgba(3,15,34,.55)}
+.faixaBox.ativoF{border-color:var(--neon);box-shadow:0 0 12px rgba(34,211,238,.25)}
+.faixaBox.desab{opacity:.6}.faixaInfo{font-size:11px;color:var(--txt2)}
+.faixaBox .mini{font-size:11px;color:var(--txt2);letter-spacing:.4px;text-transform:uppercase}
+.faixaOrig{display:block;text-transform:none;letter-spacing:0;font-size:10px;color:#7f98bb}
+.faixaVals{display:flex;justify-content:space-between;font-size:12px;font-weight:700;color:#fff}
+.faixa{position:relative;height:22px}
+.faixaTrilho,.faixaSel{position:absolute;top:9px;height:4px;border-radius:4px}
+.faixaTrilho{left:0;right:0;background:#17365f}
+.faixaSel{background:linear-gradient(90deg,#06b6d4,#3b82f6);box-shadow:0 0 8px rgba(34,211,238,.6)}
+.faixa input[type=range]{position:absolute;left:0;top:0;width:100%;height:22px;margin:0;background:none;pointer-events:none;-webkit-appearance:none;appearance:none}
+.faixa input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;pointer-events:auto;width:16px;height:16px;border-radius:50%;background:#fff;border:3px solid var(--neon);cursor:pointer;box-shadow:0 0 8px rgba(34,211,238,.8)}
+.faixa input[type=range]::-moz-range-thumb{pointer-events:auto;width:12px;height:12px;border-radius:50%;background:#fff;border:3px solid var(--neon);cursor:pointer}
+.faixa input[type=range]::-webkit-slider-runnable-track{background:none}
+.faixaNums{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--txt2)}
+.faixaNums input{margin:0;padding:4px 6px;font-size:11.5px}
+.cabGraf{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+i.pt{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:6px;vertical-align:middle}
 ::-webkit-scrollbar{width:9px;height:9px}::-webkit-scrollbar-thumb{background:#12406b;border-radius:9px}
 </style>
 </head>
 <body>
+<nav class="lateral">
+  <div class="marca">PCM Usina VGR<b>Radar Carteira OMs</b></div>
+  <button class="navItem ativo" data-guia="proc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Processamento</button>
+  <div class="navGrupo">Análises</div>
+  <button class="navItem desab" data-guia="notas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.5"/></svg>Análise notas sem planejamento</button>
+  <button class="navItem desab" data-guia="oo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="10" height="12" rx="2"/><rect x="10" y="8" width="10" height="12" rx="2"/></svg>Análise ordens x ordens</button>
+  <button class="navItem desab" data-guia="oe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Análise OMs abertas x encerradas</button>
+</nav>
 <header>
   <div class="heroTxt">
     <span class="selo"><i></i>Sistema PCM · processamento 100% local</span>
     <h1>RADAR CARTEIRA OMs<span>DA MANUTENÇÃO</span></h1>
     <p class="sub">Automação que transforma dados em decisões</p>
-    <p class="desc">Robô que cruza notas, ordens abertas e ordens encerradas, padroniza atividades e identifica correspondências pelo local de instalação: notas sem planejamento, ordens em duplicidade e ordens possivelmente já executadas.</p>
+    <p class="desc">Robô que cruza notas, ordens na carteira e ordens encerradas, padroniza atividades e identifica correspondências pelo local de instalação: notas sem planejamento, ordens em duplicidade e ordens possivelmente já executadas.</p>
     <button class="sec" id="btnRegras">⚙ Regras de classificação</button>
   </div>
   <div class="heroImgs">
@@ -142,41 +223,34 @@ footer{text-align:center;color:var(--txt2);font-size:11.5px;padding:10px 0 30px}
   <div class="passo"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.3-4.3M11 8v3l2 1"/></svg></div><div><b>Identificação de desvios</b><small>Duplicidades e reincidências</small></div></div>
   <div class="passo"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></div><div><b>Informação para ação</b><small>Carteira mais confiável</small></div></div>
 </section>
-
 <main>
+<div class="guia" id="guia_proc">
   <div class="cartao">
     <h2>1 · Carregar bases</h2>
     <div class="grade3">
       <div class="zona" data-tipo="notas">
-        <h3>Carteira de Notas</h3>
-        <small>Arraste ou selecione (.xlsx, .xlsm, .csv)</small>
-        <input type="file" id="arqNotas" accept=".xlsx,.xlsm,.csv,.txt">
-        <div id="infoNotas"></div>
+        <h3>Carteira de Notas</h3><small>Arraste ou selecione (.xlsx, .xlsm, .csv)</small>
+        <input type="file" id="arqNotas" accept=".xlsx,.xlsm,.csv,.txt"><div id="infoNotas"></div>
       </div>
       <div class="zona" data-tipo="ordens">
-        <h3>Carteira de Ordens (OMs)</h3>
-        <small>Arraste ou selecione (.xlsx, .xlsm, .csv)</small>
-        <input type="file" id="arqOrdens" accept=".xlsx,.xlsm,.csv,.txt">
-        <div id="infoOrdens"></div>
+        <h3>Carteira de Ordens (OMs)</h3><small>Arraste ou selecione (.xlsx, .xlsm, .csv)</small>
+        <input type="file" id="arqOrdens" accept=".xlsx,.xlsm,.csv,.txt"><div id="infoOrdens"></div>
       </div>
       <div class="zona opc" data-tipo="encerradas">
-        <h3>Ordens Encerradas <small style="color:#c4b5fd">(opcional)</small></h3>
-        <small>Histórico para checar ordens já executadas</small>
-        <input type="file" id="arqEncerradas" accept=".xlsx,.xlsm,.csv,.txt">
-        <div id="infoEncerradas"></div>
+        <h3>Ordens Encerradas <small style="color:#c4b5fd">(opcional)</small></h3><small>Histórico para checar ordens já executadas</small>
+        <input type="file" id="arqEncerradas" accept=".xlsx,.xlsm,.csv,.txt"><div id="infoEncerradas"></div>
       </div>
     </div>
     <div style="margin-top:18px" class="barraAcoes">
       <button id="btnProcessar" disabled>Processar análises</button>
       <div class="checks">
-        <label><input type="checkbox" checked disabled> Notas × Ordens</label>
-        <label><input type="checkbox" id="chkOO" checked> Ordens × Ordens (duplicidade)</label>
-        <label><input type="checkbox" id="chkEncerradas" disabled> Ordens × Encerradas</label>
+        <label><input type="checkbox" checked disabled> Notas sem planejamento × Ordens na carteira</label>
+        <label><input type="checkbox" id="chkOO" checked> Ordens carteira × Ordens carteira (duplicidade)</label>
+        <label><input type="checkbox" id="chkEncerradas" disabled> Ordens na carteira × Ordens encerradas</label>
       </div>
     </div>
     <div id="progresso"><span id="barraTexto">Processando…</span></div>
   </div>
-
   <div class="cartao" id="painelResultado" style="display:none">
     <h2>2 · Resultados</h2>
     <div class="barraAcoes" style="margin-bottom:16px">
@@ -185,11 +259,10 @@ footer{text-align:center;color:var(--txt2);font-size:11.5px;padding:10px 0 30px}
     </div>
     <p class="nota" id="tempo"></p>
     <div class="abas">
-      <button class="abaBtn" data-aba2="notas">Notas × Ordens</button>
-      <button class="abaBtn" data-aba2="oo" id="tabOO">Ordens × Ordens</button>
-      <button class="abaBtn" data-aba2="oe" id="tabOE">Ordens × Encerradas</button>
+      <button class="abaBtn" data-aba2="notas">Notas sem planejamento × Ordens na carteira</button>
+      <button class="abaBtn" data-aba2="oo" id="tabOO">Ordens carteira × Ordens carteira (duplicidade)</button>
+      <button class="abaBtn" data-aba2="oe" id="tabOE">Ordens na carteira × Ordens encerradas</button>
     </div>
-
     <div class="abaConteudo" id="conteudo_notas">
       <div class="kpis" id="kpis"></div>
       <h3 style="font-size:13px;margin:6px 0 8px;letter-spacing:1px;text-transform:uppercase">Resumo por grupo (1ª coluna da base de notas)</h3>
@@ -217,7 +290,7 @@ footer{text-align:center;color:var(--txt2);font-size:11.5px;padding:10px 0 30px}
     </div>
     <div class="abaConteudo" id="conteudo_oe">
       <div class="kpis" id="kpisOE"></div>
-      <p class="nota">Mesmo grupo padrão + local exato + ordem diferente + início real da encerrada <b>posterior</b> à data de entrada da OM. Indica ordens abertas cuja atividade possivelmente já foi executada. <span id="obsOE"></span></p>
+      <p class="nota">Mesmo grupo padrão + local exato + ordem diferente + início real da encerrada <b>posterior</b> à data de entrada da OM. Indica ordens na carteira cuja atividade possivelmente já foi executada. <span id="obsOE"></span></p>
       <div class="filtros">
         <label class="mini">Status<select id="fStatus_oe"><option value="">Todos</option><option>Correspondência forte</option><option>Correspondência provável</option><option>Sem correspondência</option><option value="__outros">Data inválida / dados insuficientes</option></select></label>
         <label class="mini">Classificação da atividade<select id="fClasse_oe"><option value="">Todas</option><option>Atividade de manutenção</option><option>Possível não manutenção</option></select></label>
@@ -228,8 +301,14 @@ footer{text-align:center;color:var(--txt2);font-size:11.5px;padding:10px 0 30px}
       <div class="pag" id="pag_oe"></div>
     </div>
   </div>
+</div>
+<div class="guia" id="guia_notas" style="display:none"><h2 class="tituloGuia"><span>Análise notas sem planejamento</span></h2>
+  <p class="subGuia">Notas sem planejamento × ordens na carteira — mesmo grupo padrão e local de instalação exato.</p><div id="corpo_notas"></div></div>
+<div class="guia" id="guia_oo" style="display:none"><h2 class="tituloGuia"><span>Análise ordens x ordens</span></h2>
+  <p class="subGuia">Ordens da carteira com outra ordem semelhante na própria carteira (possível duplicidade).</p><div id="corpo_oo"></div></div>
+<div class="guia" id="guia_oe" style="display:none"><h2 class="tituloGuia"><span>Análise OMs abertas x encerradas</span></h2>
+  <p class="subGuia">Ordens na carteira com ordem encerrada semelhante e início real posterior à entrada da OM (possivelmente já executadas).</p><div id="corpo_oe"></div></div>
 </main>
-
 <div class="modal" id="modalRegras">
   <div class="modalCx">
     <h2>Regras editáveis de classificação</h2>
@@ -255,7 +334,6 @@ footer{text-align:center;color:var(--txt2);font-size:11.5px;padding:10px 0 30px}
     </div>
   </div>
 </div>
-
 <footer>Confiança = base + peso × similaridade · similaridade = 0,6 × Dice(palavras) + 0,4 × Dice(trigramas) · local de instalação com igualdade integral</footer>
 <script>/*!
 
@@ -571,58 +649,38 @@ function txt(v) {
   return String(v).trim();
 }
 
-/* ==========================================================================
-   DATAS — equivalente a DiaExcelValido (aceita também texto dd/mm/aaaa e ISO,
-   pois o leitor do navegador entrega datas formatadas como texto)
-   ========================================================================== */
 function diaExcel(v) {
   if (v === null || v === undefined || v === "") return 0;
-  if (typeof v === "number") {
-    if (!isFinite(v) || v < 1 || v >= 2958466) return 0;
-    return Math.floor(v);
-  }
+  if (typeof v === "number") { if (!isFinite(v) || v < 1 || v >= 2958466) return 0; return Math.floor(v); }
   const s = String(v).trim();
-  let m = /^(\d{1,2})\/(\d{1,2})\/(\d{4})/.exec(s);
-  let y, mo, d;
+  let m = /^(\d{1,2})\/(\d{1,2})\/(\d{4})/.exec(s), y, mo, d;
   if (m) { d = +m[1]; mo = +m[2]; y = +m[3]; }
   else if ((m = /^(\d{4})-(\d{1,2})-(\d{1,2})/.exec(s))) { y = +m[1]; mo = +m[2]; d = +m[3]; }
   else if (/^\d+(\.\d+)?$/.test(s)) return diaExcel(Number(s));
   else return 0;
   if (mo < 1 || mo > 12 || d < 1 || d > 31) return 0;
   const ms = Date.UTC(y, mo - 1, d);
-  const dt = new Date(ms);
-  if (dt.getUTCMonth() !== mo - 1) return 0;
+  if (new Date(ms).getUTCMonth() !== mo - 1) return 0;
   return Math.round(ms / 86400000) + 25569;
 }
 function dataTexto(serial) {
   if (!serial) return "";
-  const d = new Date((serial - 25569) * 86400000);
-  const p = x => String(x).padStart(2, "0");
+  const d = new Date((serial - 25569) * 86400000), p = x => String(x).padStart(2, "0");
   return p(d.getUTCDate()) + "/" + p(d.getUTCMonth() + 1) + "/" + d.getUTCFullYear();
 }
 
-/* ==========================================================================
-   CompararOrdens — similaridade entre as ordens da própria base
-   Mesmo grupo padrão + local exato; exclui linhas com o MESMO número de ordem.
-   ========================================================================== */
+/* CompararOrdens — similaridade entre as ordens da própria carteira */
 function compararOrdens(ordensProc, regras, progresso) {
-  const base = Number(regras.parametros.confiancaBase);
-  const peso = Number(regras.parametros.pesoSimilaridade);
-  const limite = Number(regras.parametros.limiteForte);
-  const n = ordensProc.length;
-  const idx = new Map();
+  const base = Number(regras.parametros.confiancaBase), peso = Number(regras.parametros.pesoSimilaridade), limite = Number(regras.parametros.limiteForte);
+  const n = ordensProc.length, idx = new Map();
   for (let i = 0; i < n; i++) {
     const o = ordensProc[i];
     if (o.ordem.length > 0 && o.local.length > 0) {
       const chave = o.grupo.trim().toUpperCase() + SEP + o.local.trim().toUpperCase();
-      let l = idx.get(chave);
-      if (!l) { l = []; idx.set(chave, l); }
-      l.push(i);
+      let l = idx.get(chave); if (!l) { l = []; idx.set(chave, l); } l.push(i);
     }
   }
-  const melhores = new Int32Array(n).fill(-1);
-  const scores = new Float64Array(n).fill(-1);
-  const qtd = new Int32Array(n);
+  const melhores = new Int32Array(n).fill(-1), scores = new Float64Array(n).fill(-1), qtd = new Int32Array(n);
   let feitos = 0;
   for (const cand of idx.values()) {
     for (let p = 0; p < cand.length - 1; p++) {
@@ -639,7 +697,7 @@ function compararOrdens(ordensProc, regras, progresso) {
       }
     }
     feitos += cand.length;
-    if (progresso) progresso("Comparando ordens × ordens", feitos, n);
+    if (progresso) progresso("Ordens carteira × Ordens carteira", feitos, n);
   }
   let fortes = 0, provaveis = 0, sem = 0;
   const saida = new Array(n);
@@ -653,8 +711,7 @@ function compararOrdens(ordensProc, regras, progresso) {
       else r.criterio = "Nenhuma outra ordem com mesmo grupo e local exato";
     } else {
       const conf = base + peso * scores[i];
-      if (conf >= limite) { r.status = "Correspondência forte"; fortes++; }
-      else { r.status = "Correspondência provável"; provaveis++; }
+      if (conf >= limite) { r.status = "Correspondência forte"; fortes++; } else { r.status = "Correspondência provável"; provaveis++; }
       const ob = ordensProc[b];
       r.ordem = ob.ordem; r.descricao = ob.descricao; r.local = ob.local; r.confianca = conf;
       r.criterio = "Atividade padronizada + local exato + ordem diferente";
@@ -664,43 +721,31 @@ function compararOrdens(ordensProc, regras, progresso) {
   return { linhas: saida, resumo: { fortes, provaveis, sem } };
 }
 
-/* ==========================================================================
-   CompararEncerradas — Ordens × Ordens encerradas
-   Filtra grupo/local exato, ordem diferente e início real > data de entrada OM.
-   ========================================================================== */
+/* CompararEncerradas — Ordens na carteira × Ordens encerradas */
 function compararEncerradas(ordensProc, encerradas, mapE, regras, progresso) {
   const rv = regras.verbos, ro = regras.objetos;
-  const base = Number(regras.parametros.confiancaBase);
-  const peso = Number(regras.parametros.pesoSimilaridade);
-  const limite = Number(regras.parametros.limiteForte);
+  const base = Number(regras.parametros.confiancaBase), peso = Number(regras.parametros.pesoSimilaridade), limite = Number(regras.parametros.limiteForte);
   const n = ordensProc.length, m = encerradas.length;
-  const datasO = new Float64Array(n);
-  const locais = new Map(), chaves = new Set();
+  const datasO = new Float64Array(n), locais = new Map(), chaves = new Set();
   let invalidasO = 0, invalidasE = 0;
-
   for (let i = 0; i < n; i++) {
-    const o = ordensProc[i];
-    const d = diaExcel(o.dataEntrada);
+    const o = ordensProc[i], d = diaExcel(o.dataEntrada);
     if (d) {
       datasO[i] = d;
       const loc = o.local.toUpperCase();
       if (o.ordem && loc && o.descricao) {
-        const atual = locais.get(loc);
-        if (atual === undefined || d < atual) locais.set(loc, d);
+        const at = locais.get(loc);
+        if (at === undefined || d < at) locais.set(loc, d);
         chaves.add(o.grupo.trim().toUpperCase() + SEP + loc);
       }
     } else invalidasO++;
   }
-
-  const datasE = new Float64Array(m);
-  const indice = new Map(), cacheGrupo = new Map();
+  const datasE = new Float64Array(m), indice = new Map(), cacheGrupo = new Map();
   for (let j = 0; j < m; j++) {
-    const r = encerradas[j];
-    const d = diaExcel(r[mapE.data]);
+    const r = encerradas[j], d = diaExcel(r[mapE.data]);
     if (!d) { invalidasE++; continue; }
     datasE[j] = d;
-    const loc = txt(r[mapE.local]).toUpperCase();
-    const min = locais.get(loc);
+    const loc = txt(r[mapE.local]).toUpperCase(), min = locais.get(loc);
     if (min === undefined || !(d > min)) continue;
     const num = txt(r[mapE.ordem]), desc = txt(r[mapE.descricao]);
     if (!num || !desc) continue;
@@ -708,27 +753,19 @@ function compararEncerradas(ordensProc, encerradas, mapE, regras, progresso) {
     if (g === undefined) { g = classificar(desc, rv, ro); cacheGrupo.set(desc, g); }
     const chave = g.trim().toUpperCase() + SEP + loc;
     if (!chaves.has(chave)) continue;
-    let l = indice.get(chave);
-    if (!l) { l = []; indice.set(chave, l); }
-    l.push(j);
+    let l = indice.get(chave); if (!l) { l = []; indice.set(chave, l); } l.push(j);
     if (progresso && (j & 16383) === 0) progresso("Indexando ordens encerradas", j, m);
   }
-
   const perfisE = new Map();
   let fortes = 0, provaveis = 0, sem = 0;
   const saida = new Array(n);
   for (let i = 0; i < n; i++) {
     const o = ordensProc[i];
-    const r = { status: "", ordem: "", descricao: "", local: "", confianca: null, criterio: "",
-                inicioReal: "", candidatos: 0, tipo: "", criacao: "", centro: "" };
+    const r = { status: "", ordem: "", descricao: "", local: "", confianca: null, criterio: "", inicioReal: "", candidatos: 0, tipo: "", criacao: "", centro: "" };
     const loc = o.local.toUpperCase();
-    if (!datasO[i]) {
-      r.status = "Data ausente ou inválida";
-      r.criterio = "Data de entrada OM deve ser uma data válida; comparação não realizada"; sem++;
-    } else if (!o.ordem || !loc || !o.descricao) {
-      r.status = "Dados insuficientes";
-      r.criterio = "Ordem, descrição ou local ausente; comparação não realizada"; sem++;
-    } else {
+    if (!datasO[i]) { r.status = "Data ausente ou inválida"; r.criterio = "Data de entrada OM deve ser uma data válida; comparação não realizada"; sem++; }
+    else if (!o.ordem || !loc || !o.descricao) { r.status = "Dados insuficientes"; r.criterio = "Ordem, descrição ou local ausente; comparação não realizada"; sem++; }
+    else {
       const cand = indice.get(o.grupo.trim().toUpperCase() + SEP + loc);
       let b = -1, melhor = -1, qtd = 0;
       if (cand) {
@@ -745,14 +782,10 @@ function compararEncerradas(ordensProc, encerradas, mapE, regras, progresso) {
         }
       }
       r.candidatos = qtd;
-      if (b < 0) {
-        r.status = "Sem correspondência";
-        r.criterio = "Nenhuma ordem encerrada elegível: mesmo grupo/local e início real posterior à entrada";
-        sem++;
-      } else {
+      if (b < 0) { r.status = "Sem correspondência"; r.criterio = "Nenhuma ordem encerrada elegível: mesmo grupo/local e início real posterior à entrada"; sem++; }
+      else {
         const conf = base + peso * melhor;
-        if (conf >= limite) { r.status = "Correspondência forte"; fortes++; }
-        else { r.status = "Correspondência provável"; provaveis++; }
+        if (conf >= limite) { r.status = "Correspondência forte"; fortes++; } else { r.status = "Correspondência provável"; provaveis++; }
         const e = encerradas[b];
         r.ordem = txt(e[mapE.ordem]); r.descricao = txt(e[mapE.descricao]); r.local = txt(e[mapE.local]);
         r.confianca = conf;
@@ -765,7 +798,7 @@ function compararEncerradas(ordensProc, encerradas, mapE, regras, progresso) {
       }
     }
     saida[i] = r;
-    if (progresso && (i & 1023) === 0) progresso("Comparando ordens × encerradas", i, n);
+    if (progresso && (i & 1023) === 0) progresso("Ordens na carteira × Ordens encerradas", i, n);
   }
   return { linhas: saida, resumo: { fortes, provaveis, sem, invalidasO, invalidasE } };
 }
@@ -804,7 +837,6 @@ function serialParaData(n) {
   return p(d.getUTCDate()) + "/" + p(d.getUTCMonth() + 1) + "/" + d.getUTCFullYear();
 }
 
-/* Remove prefixos de namespace das TAGS (<x:row> → <row>) — padrão das exportações do Power BI */
 function semPrefixo(xml) {
   return xml.replace(/<(\/?)[A-Za-z_][\w.-]*:(?=[A-Za-z_])/g, "<$1");
 }
@@ -817,9 +849,7 @@ function resolverCaminho(base, alvo) {
   if (!alvo) return null;
   if (alvo.startsWith("/")) return alvo.slice(1);
   const partes = base.split("/"); partes.pop();
-  for (const p of alvo.split("/")) {
-    if (p === "..") partes.pop(); else if (p !== "." && p !== "") partes.push(p);
-  }
+  for (const p of alvo.split("/")) { if (p === "..") partes.pop(); else if (p !== "." && p !== "") partes.push(p); }
   return partes.join("/");
 }
 function acharArquivo(zip, caminho) {
@@ -841,7 +871,6 @@ async function lerRels(zip, caminhoRels, base) {
   });
   return lista;
 }
-
 async function lerPlanilha(file, onProgress) {
   const nome = (file.name || "").toLowerCase();
   if (nome.endsWith(".csv") || nome.endsWith(".txt")) {
@@ -850,7 +879,6 @@ async function lerPlanilha(file, onProgress) {
   }
   if (nome.endsWith(".xls")) throw new Error("Formato .xls (Excel 97-2003) não suportado. Salve como .xlsx ou use .csv.");
   const zip = await JSZip.loadAsync(file);
-
   const relRaiz = await lerRels(zip, "_rels/.rels", "");
   let caminhoWb = (relRaiz.find(r => /officeDocument$/i.test(r.tipo)) || {}).alvo || "xl/workbook.xml";
   if (!acharArquivo(zip, caminhoWb))
@@ -859,7 +887,6 @@ async function lerPlanilha(file, onProgress) {
   const relsWb = await lerRels(zip, pastaWb + "_rels/" + caminhoWb.split("/").pop() + ".rels", caminhoWb);
   const porId = {};
   relsWb.forEach(r => { porId[r.id] = r; });
-
   const abas = [];
   const fWb = acharArquivo(zip, caminhoWb);
   if (fWb) {
@@ -877,7 +904,6 @@ async function lerPlanilha(file, onProgress) {
       .forEach((k, i) => abas.push({ nome: "Planilha " + (i + 1), alvo: k }));
   }
   if (!abas.length) throw new Error("Nenhuma planilha encontrada no arquivo.");
-
   const shared = [];
   const relSS = relsWb.find(r => /sharedStrings$/i.test(r.tipo));
   const fSS = acharArquivo(zip, relSS ? relSS.alvo : pastaWb + "sharedStrings.xml");
@@ -888,12 +914,10 @@ async function lerPlanilha(file, onProgress) {
     let m;
     while ((m = re.exec(ss)) !== null) {
       let s = "";
-      (m[1] || "").replace(/<rPh\b[\s\S]*?<\/rPh>/g, "")
-        .replace(/<t\b[^>]*>([\s\S]*?)<\/t>/g, (a, b) => { s += b; return a; });
+      (m[1] || "").replace(/<rPh\b[\s\S]*?<\/rPh>/g, "").replace(/<t\b[^>]*>([\s\S]*?)<\/t>/g, (a, b) => { s += b; return a; });
       shared.push(desescapar(s));
     }
   }
-
   const ehData = [];
   const relSt = relsWb.find(r => /styles$/i.test(r.tipo));
   const fSt = acharArquivo(zip, relSt ? relSt.alvo : pastaWb + "styles.xml");
@@ -919,7 +943,6 @@ async function lerPlanilha(file, onProgress) {
       });
     }
   }
-
   const dados = {};
   for (const aba of abas) {
     const f = acharArquivo(zip, aba.alvo);
@@ -1072,7 +1095,7 @@ function baixar(blob, nome) {
 }
 </script>
 <script>/* ==========================================================================
-   INTERFACE — v5 (Notas × Ordens · Ordens × Ordens · Ordens × Encerradas)
+   INTERFACE — v6
    ========================================================================== */
 const S = {
   notas: null, ordens: null, encerradas: null,
@@ -1088,19 +1111,20 @@ const CHAVE_LS = "gestao_carteira_regras_v1";
 (function () { try { const t = localStorage.getItem(CHAVE_LS); if (t) S.regras = JSON.parse(t); } catch (e) {} })();
 function salvarRegras() { try { localStorage.setItem(CHAVE_LS, JSON.stringify(S.regras)); } catch (e) {} }
 
-/* ---------- Colunas esperadas por base ---------- */
 const ALVOS = {
   notas: {
     nota: ["nota"],
     descricao: ["descrição da nota", "descricao da nota", "descrição", "texto breve da nota"],
-    local: ["local de instalação", "local de instalacao", "local"]
+    local: ["local de instalação", "local de instalacao", "local"],
+    planejador: ["planejador", "planner"]
   },
   ordens: {
     ordem: ["ordem", "om"],
     nota: ["nota"],
     descricao: ["descrição om", "descricao om", "texto breve da ordem", "descrição da om", "descrição"],
     local: ["local de instalação", "local de instalacao", "local"],
-    data: ["data de entrada om", "data de entrada", "data entrada om"]
+    data: ["data de entrada om", "data de entrada", "data entrada om"],
+    planejador: ["planejador", "planner"]
   },
   encerradas: {
     ordem: ["ordem"],
@@ -1113,8 +1137,8 @@ const ALVOS = {
     trabalho: ["centro trab.respons.", "centro trab respons"]
   }
 };
-const OPCIONAIS = { notas: [], ordens: ["data"], encerradas: ["tipo", "criacao", "centro", "trabalho"] };
-const ROTULOS = { nota: "Nota", ordem: "Ordem", descricao: "Descrição", local: "Local de instalação",
+const OPCIONAIS = { notas: ["planejador"], ordens: ["data", "planejador"], encerradas: ["tipo", "criacao", "centro", "trabalho"] };
+const ROTULOS = { planejador: "Planejador", nota: "Nota", ordem: "Ordem", descricao: "Descrição", local: "Local de instalação",
   data: "Data", tipo: "Tipo de ordem", criacao: "Data de criação OM", centro: "Cntr. trab.", trabalho: "Centro trab. respons." };
 const ROT_DATA = { ordens: "Data de entrada OM", encerradas: "Início real" };
 const INFO = { notas: "#infoNotas", ordens: "#infoOrdens", encerradas: "#infoEncerradas" };
@@ -1124,11 +1148,7 @@ function detectar(cabecalho, alvos) {
   const saida = {};
   for (const campo in alvos) {
     let achou = -1;
-    for (const t0 of alvos[campo]) {
-      const t = normalizar(t0).toLowerCase();
-      achou = norm.findIndex(h => h === t);
-      if (achou >= 0) break;
-    }
+    for (const t0 of alvos[campo]) { const t = normalizar(t0).toLowerCase(); achou = norm.findIndex(h => h === t); if (achou >= 0) break; }
     if (achou < 0) for (const t0 of alvos[campo]) {
       const t = normalizar(t0).toLowerCase();
       if (t.length < 4) continue;
@@ -1140,7 +1160,6 @@ function detectar(cabecalho, alvos) {
   return saida;
 }
 
-/* ---------- Carregamento ---------- */
 async function carregar(tipo, file) {
   const alvo = INFO[tipo];
   $(alvo).innerHTML = '<span class="carregando">Lendo ' + file.name + "…</span>";
@@ -1157,8 +1176,7 @@ function pontuarAba(matriz, tipo) {
   for (let i = 0; i < Math.min(matriz.length, 30); i++) {
     const cab = (matriz[i] || []).map(c => String(c ?? "").trim());
     if (cab.filter(Boolean).length < 2) continue;
-    const mapa = detectar(cab, ALVOS[tipo]);
-    const pont = Object.values(mapa).filter(v => v >= 0).length;
+    const pont = Object.values(detectar(cab, ALVOS[tipo])).filter(v => v >= 0).length;
     if (pont > melhor.pont) melhor = { pont, iCab: i };
     if (pont === Object.keys(ALVOS[tipo]).length) break;
   }
@@ -1191,16 +1209,14 @@ function aplicarAba(tipo) {
   st.cabecalho = (matriz[iCab] || []).map(c => String(c ?? "").trim());
   st.linhas = matriz.slice(iCab + 1).filter(l => l.some(c => String(c ?? "").trim() !== ""));
   while (st.linhas.length) {
-    const ult = st.linhas[st.linhas.length - 1];
-    const cheias = ult.filter(c => String(c ?? "").trim() !== "");
+    const cheias = st.linhas[st.linhas.length - 1].filter(c => String(c ?? "").trim() !== "");
     if (cheias.length <= 1 && /FILTRO|FILTER|APPLIED|APLICAD/.test(normalizar(cheias[0] || ""))) st.linhas.pop(); else break;
   }
   st.mapa = detectar(st.cabecalho, ALVOS[tipo]);
   render(tipo);
 }
 function render(tipo) {
-  const st = S[tipo];
-  const campos = Object.keys(ALVOS[tipo]);
+  const st = S[tipo], campos = Object.keys(ALVOS[tipo]);
   let html = '<div class="ok">✔ ' + st.arquivo + " — <b>" + st.linhas.length.toLocaleString("pt-BR") + "</b> linhas</div>";
   html += '<label class="mini">Aba<select data-aba="' + tipo + '">' +
     st.wb.abas.map(a => '<option value="' + String(a).replace(/"/g, "&quot;") + '"' + (a === st.aba ? " selected" : "") + ">" + a +
@@ -1216,7 +1232,7 @@ function render(tipo) {
   const falta = campos.filter(c => st.mapa[c] < 0 && !OPCIONAIS[tipo].includes(c)).map(c => c === "data" ? ROT_DATA[tipo] : ROTULOS[c]);
   if (falta.length) html += '<div class="erro" style="margin-top:6px">Selecione manualmente: ' + falta.join(", ") + "</div>";
   if (tipo === "ordens" && st.mapa.data < 0)
-    html += '<div class="aviso">Sem “Data de entrada OM”: a comparação com encerradas ficará indisponível.</div>';
+    html += '<div class="aviso">Sem “Data de entrada OM”: a análise com ordens encerradas ficará indisponível.</div>';
   $(INFO[tipo]).innerHTML = html;
   verificarPronto();
 }
@@ -1232,7 +1248,6 @@ function verificarPronto() {
   else if (!$("#chkEncerradas").dataset.mexido) $("#chkEncerradas").checked = true;
 }
 
-/* ---------- Execução ---------- */
 const pausa = () => new Promise(r => setTimeout(r, 20));
 async function executar() {
   $("#progresso").style.display = "block";
@@ -1240,23 +1255,14 @@ async function executar() {
   const prog = (etapa, i, n) => { $("#barraTexto").textContent = etapa + " " + Math.min(100, Math.round((i / Math.max(n, 1)) * 100)) + "%"; };
   const t0 = performance.now();
   try {
-    prog("Notas × Ordens", 0, 1); await pausa();
+    prog("Notas sem planejamento × Ordens na carteira", 0, 1); await pausa();
     S.resultado = processar(S.notas.linhas, S.ordens.linhas, S.notas.mapa, S.ordens.mapa, S.regras, prog);
     S.oo = null; S.oe = null;
-    if ($("#chkOO").checked) {
-      prog("Ordens × Ordens", 0, 1); await pausa();
-      S.oo = compararOrdens(S.resultado.ordens, S.regras, prog);
-    }
-    if ($("#chkEncerradas").checked) {
-      prog("Ordens × Encerradas", 0, 1); await pausa();
-      const mapE = Object.assign({}, S.encerradas.mapa);
-      S.oe = compararEncerradas(S.resultado.ordens, S.encerradas.linhas, mapE, S.regras, prog);
-    }
+    if ($("#chkOO").checked) { prog("Ordens carteira × Ordens carteira", 0, 1); await pausa(); S.oo = compararOrdens(S.resultado.ordens, S.regras, prog); }
+    if ($("#chkEncerradas").checked) { prog("Ordens na carteira × Ordens encerradas", 0, 1); await pausa(); S.oe = compararEncerradas(S.resultado.ordens, S.encerradas.linhas, S.encerradas.mapa, S.regras, prog); }
     S.pag = { notas: 1, oo: 1, oe: 1 };
     mostrarResultado(performance.now() - t0);
-  } catch (e) {
-    alert("Falha no processamento: " + e.message);
-  }
+  } catch (e) { alert("Falha no processamento: " + e.message); }
   $("#progresso").style.display = "none";
   verificarPronto();
 }
@@ -1268,40 +1274,31 @@ function kpis(itens) {
 function mostrarResultado(ms) {
   const r = S.resultado.resumo;
   $("#painelResultado").style.display = "block";
-  $("#kpis").innerHTML = kpis([
-    ["Notas analisadas", r.notas, ""], ["Com correspondência", r.comCorrespondencia, "azul"],
-    ["Correspondência forte", r.fortes, "verde"], ["Correspondência provável", r.provaveis, "amarelo"],
-    ["Sem correspondência", r.sem, "cinza"]]);
+  $("#kpis").innerHTML = kpis([["Notas analisadas", r.notas, ""], ["Com correspondência", r.comCorrespondencia, "azul"],
+    ["Correspondência forte", r.fortes, "cf"], ["Correspondência provável", r.provaveis, "cp"], ["Sem correspondência", r.sem, "cs"]]);
   const n = S.resultado.ordens.length;
   $("#tabOO").style.display = S.oo ? "" : "none";
   $("#tabOE").style.display = S.oe ? "" : "none";
-  if (S.oo) {
-    const o = S.oo.resumo;
-    $("#kpisOO").innerHTML = kpis([["Ordens analisadas", n, ""], ["Correspondência forte", o.fortes, "verde"],
-      ["Correspondência provável", o.provaveis, "amarelo"], ["Sem correspondência", o.sem, "cinza"]]);
-  }
+  if (S.oo) { const o = S.oo.resumo; $("#kpisOO").innerHTML = kpis([["Ordens analisadas", n, ""], ["Correspondência forte", o.fortes, "cf"], ["Correspondência provável", o.provaveis, "cp"], ["Sem correspondência", o.sem, "cs"]]); }
   if (S.oe) {
     const o = S.oe.resumo;
-    $("#kpisOE").innerHTML = kpis([["Ordens analisadas", n, ""], ["Correspondência forte", o.fortes, "verde"],
-      ["Correspondência provável", o.provaveis, "amarelo"], ["Sem resultado / não comparadas", o.sem, "cinza"],
-      ["Datas inválidas (Ordens / Encerradas)", o.invalidasO + o.invalidasE, "laranja"]]);
-    $("#obsOE").textContent = "Datas inválidas ou ausentes: " + o.invalidasO.toLocaleString("pt-BR") + " em Ordens; " +
-      o.invalidasE.toLocaleString("pt-BR") + " em Ordens encerradas.";
+    $("#kpisOE").innerHTML = kpis([["Ordens analisadas", n, ""], ["Correspondência forte", o.fortes, "cf"], ["Correspondência provável", o.provaveis, "cp"],
+      ["Sem resultado / não comparadas", o.sem, "cs"], ["Datas inválidas (Ordens / Encerradas)", o.invalidasO + o.invalidasE, "laranja"]]);
+    $("#obsOE").textContent = "Datas inválidas ou ausentes: " + o.invalidasO.toLocaleString("pt-BR") + " em Ordens; " + o.invalidasE.toLocaleString("pt-BR") + " em Ordens encerradas.";
   }
   $("#tempo").textContent = "Processado em " + (ms / 1000).toFixed(1) + " s · resultados por linha, não por par único — validar tecnicamente.";
   montarAnalise();
   desenharTabela("notas"); if (S.oo) desenharTabela("oo"); if (S.oe) desenharTabela("oe");
   trocarAba("notas");
+  montarGuias();
   $("#painelResultado").scrollIntoView({ behavior: "smooth" });
 }
 function trocarAba(nome) {
   $$(".abaBtn").forEach(b => b.classList.toggle("ativa", b.dataset.aba2 === nome));
   $$(".abaConteudo").forEach(c => c.style.display = c.id === "conteudo_" + nome ? "block" : "none");
 }
-
 function montarAnalise() {
-  const cols = ["Correspondência forte", "Correspondência provável", "Sem correspondência"];
-  const mapa = new Map();
+  const cols = ["Correspondência forte", "Correspondência provável", "Sem correspondência"], mapa = new Map();
   for (const l of S.resultado.linhas) {
     const ga = String(l.origem[0] ?? "(sem GA)").trim() || "(sem GA)";
     if (!mapa.has(ga)) mapa.set(ga, [0, 0, 0]);
@@ -1317,38 +1314,71 @@ function montarAnalise() {
   $("#analise").innerHTML = html;
 }
 
-/* ---------- Tabelas genéricas ---------- */
 const pct = v => v === null || v === undefined || v === "" ? "" : (v * 100).toFixed(1) + "%";
 const clsStatus = s => s === "Correspondência forte" ? "forte" : s === "Correspondência provável" ? "provavel" : "sem";
-
 function linhasDe(tipo) {
   if (tipo === "notas") return S.resultado.linhas;
   const R = tipo === "oo" ? S.oo : S.oe;
   return R.linhas.map((r, i) => Object.assign({ base: S.resultado.ordens[i] }, r));
 }
+/* Busca de coluna da base original pelo nome do cabeçalho (sem acento / maiúsculas) */
+const _cacheColX = new Map();
+function colX(tipo, nomes) {
+  const cab = S[tipo] ? S[tipo].cabecalho : [];
+  const chave = tipo + "|" + nomes.join("|") + "|" + cab.length;
+  if (_cacheColX.has(chave)) return _cacheColX.get(chave);
+  const norm = cab.map(h => normalizar(h));
+  let i = -1;
+  for (const n of nomes) { i = norm.indexOf(normalizar(n)); if (i >= 0) break; }
+  if (i < 0) for (const n of nomes) { const nn = normalizar(n); if (nn.length < 4) continue; i = norm.findIndex(h => h.includes(nn)); if (i >= 0) break; }
+  _cacheColX.set(chave, i);
+  return i;
+}
+function vX(origem, tipo, nomes) {
+  const i = colX(tipo, nomes);
+  if (i < 0 || !origem) return "";
+  const v = origem[i];
+  return v === null || v === undefined ? "" : v;
+}
+const N_CENTRO_CT = ["Centro do CT", "Centro CT", "Centro_CT"];
+const N_CT = ["CT", "Centro de trabalho"];
+const N_GA = ["GA", "Gerência de área", "Gerencia de area"];
+const N_PLAN = ["PLANEJADOR", "Planner"];
+const N_O_CENTRO = ["Centro_CT", "Centro CT", "Centro do CT"];
+const N_TIPO = ["Tipo OM", "Tipo de ordem"];
+const N_STATUS_US = ["Status Usuário", "Status do usuário"];
+const N_FUNCAO = ["FUNÇÃO", "Funcao"];
+const N_IMOS = ["IMOS VENCIDO"];
+const N_RANGE = ["Range IMOS VENCIDO"];
+const extrasOrdemAntes = o => [vX(o, "ordens", N_O_CENTRO), vX(o, "ordens", N_GA), vX(o, "ordens", N_PLAN)];
+const extrasOrdemDepois = o => [vX(o, "ordens", N_TIPO), vX(o, "ordens", N_STATUS_US), vX(o, "ordens", N_FUNCAO), vX(o, "ordens", N_IMOS), vX(o, "ordens", N_RANGE)];
+const CAB_O_ANTES = ["Centro_CT", "Gerência de área (GA)", "Planejador"];
+const CAB_O_DEPOIS = ["Tipo OM", "Status Usuário", "Função", "IMOS vencido", "Range IMOS vencido"];
 const DEF = {
   notas: {
-    cab: ["Nota", "Descrição da nota", "Local da nota", "Grupo padrão", "Status", "Ordem semelhante", "Descrição OM", "Local OM", "Confiança", "Critério", "Cand.", "Classificação"],
-    cel: l => [l.nota, l.descricao, l.local, l.grupo, l.status, l.ordemSemelhante, l.descricaoOM, l.localOM, pct(l.confianca), l.criterio, l.candidatos, l.classificacao],
-    busca: l => l.nota + " " + l.descricao + " " + l.local + " " + l.ordemSemelhante + " " + l.descricaoOM + " " + l.grupo,
-    classe: l => l.classificacao, iStatus: 4
+    cab: ["Centro do CT", "CT", "Gerência de área (GA)", "Planejador", "Nota", "Descrição da nota", "Local da nota", "Grupo padrão", "Status", "Ordem semelhante", "Descrição OM", "Local OM", "Confiança", "Critério", "Cand.", "Classificação"],
+    cel: l => [vX(l.origem, "notas", N_CENTRO_CT), vX(l.origem, "notas", N_CT), vX(l.origem, "notas", N_GA), vX(l.origem, "notas", N_PLAN),
+      l.nota, l.descricao, l.local, l.grupo, l.status, l.ordemSemelhante, l.descricaoOM, l.localOM, pct(l.confianca), l.criterio, l.candidatos, l.classificacao],
+    busca: l => vX(l.origem, "notas", N_GA) + " " + vX(l.origem, "notas", N_PLAN) + " " + vX(l.origem, "notas", N_CT) + " " + l.nota + " " + l.descricao + " " + l.local + " " + l.ordemSemelhante + " " + l.descricaoOM + " " + l.grupo,
+    classe: l => l.classificacao, iStatus: 8, largas: [5, 10, 13]
   },
   oo: {
-    cab: ["Ordem", "Descrição OM", "Local", "Grupo padrão", "Status", "Ordem semelhante", "Descrição OM encontrada", "Local OM encontrado", "Confiança", "Critério", "Cand."],
-    cel: l => [l.base.ordem, l.base.descricao, l.base.local, l.base.grupo, l.status, l.ordem, l.descricao, l.local, pct(l.confianca), l.criterio, l.candidatos],
-    busca: l => l.base.ordem + " " + l.base.descricao + " " + l.base.local + " " + l.ordem + " " + l.descricao + " " + l.base.grupo,
-    classe: l => l.base.classificacao, iStatus: 4
+    cab: [...CAB_O_ANTES, "Ordem", ...CAB_O_DEPOIS, "Descrição OM", "Local", "Grupo padrão", "Status", "Ordem semelhante", "Descrição OM encontrada", "Local OM encontrado", "Confiança", "Critério", "Cand."],
+    cel: l => [...extrasOrdemAntes(l.base.origem), l.base.ordem, ...extrasOrdemDepois(l.base.origem),
+      l.base.descricao, l.base.local, l.base.grupo, l.status, l.ordem, l.descricao, l.local, pct(l.confianca), l.criterio, l.candidatos],
+    busca: l => extrasOrdemAntes(l.base.origem).join(" ") + " " + l.base.ordem + " " + extrasOrdemDepois(l.base.origem).join(" ") + " " + l.base.descricao + " " + l.base.local + " " + l.ordem + " " + l.descricao + " " + l.base.grupo,
+    classe: l => l.base.classificacao, iStatus: 12, largas: [9, 14, 18]
   },
   oe: {
-    cab: ["Ordem", "Descrição OM", "Local", "Entrada OM", "Status", "Ordem encerrada", "Descrição encontrada", "Local encontrado", "Confiança", "Início real", "Tipo", "Criação OM", "Centro de trabalho", "Cand.", "Critério"],
-    cel: l => [l.base.ordem, l.base.descricao, l.base.local, dataTexto(diaExcel(l.base.dataEntrada)), l.status, l.ordem, l.descricao, l.local, pct(l.confianca), l.inicioReal, l.tipo, l.criacao, l.centro, l.candidatos, l.criterio],
-    busca: l => l.base.ordem + " " + l.base.descricao + " " + l.base.local + " " + l.ordem + " " + l.descricao + " " + l.centro,
-    classe: l => l.base.classificacao, iStatus: 4
+    cab: [...CAB_O_ANTES, "Ordem", ...CAB_O_DEPOIS, "Descrição OM", "Local", "Entrada OM", "Status", "Ordem encerrada", "Descrição encontrada", "Local encontrado", "Confiança", "Início real", "Tipo encerrada", "Criação OM", "Centro de trabalho", "Cand.", "Critério"],
+    cel: l => [...extrasOrdemAntes(l.base.origem), l.base.ordem, ...extrasOrdemDepois(l.base.origem),
+      l.base.descricao, l.base.local, dataTexto(diaExcel(l.base.dataEntrada)), l.status, l.ordem, l.descricao, l.local, pct(l.confianca), l.inicioReal, l.tipo, l.criacao, l.centro, l.candidatos, l.criterio],
+    busca: l => extrasOrdemAntes(l.base.origem).join(" ") + " " + l.base.ordem + " " + extrasOrdemDepois(l.base.origem).join(" ") + " " + l.base.descricao + " " + l.base.local + " " + l.ordem + " " + l.descricao + " " + l.centro,
+    classe: l => l.base.classificacao, iStatus: 12, largas: [9, 14, 22]
   }
 };
 function filtrar(tipo) {
-  const st = $("#fStatus_" + tipo).value, cl = $("#fClasse_" + tipo).value, q = normalizar($("#fBusca_" + tipo).value);
-  const d = DEF[tipo];
+  const st = $("#fStatus_" + tipo).value, cl = $("#fClasse_" + tipo).value, q = normalizar($("#fBusca_" + tipo).value), d = DEF[tipo];
   return linhasDe(tipo).filter(l => {
     if (st && (st === "__outros" ? ["Correspondência forte", "Correspondência provável", "Sem correspondência"].includes(l.status) : l.status !== st)) return false;
     if (cl && d.classe(l) !== cl) return false;
@@ -1362,23 +1392,17 @@ function desenharTabela(tipo) {
   if (S.pag[tipo] > paginas) S.pag[tipo] = paginas;
   const ini = (S.pag[tipo] - 1) * S.porPagina;
   let html = "<table class='tab'><thead><tr>" + d.cab.map(h => "<th>" + h + "</th>").join("") + "</tr></thead><tbody>";
-  for (const l of dados.slice(ini, ini + S.porPagina)) {
-    html += "<tr>" + d.cel(l).map((v, i) => i === d.iStatus
-      ? "<td><span class='tag " + clsStatus(v) + "'>" + v + "</span></td>"
-      : "<td" + (typeof v === "number" || /%$/.test(v) ? " class='num'" : "") + ">" + esc(v) + "</td>").join("") + "</tr>";
-  }
+  for (const l of dados.slice(ini, ini + S.porPagina))
+    html += "<tr>" + d.cel(l).map((v, i) => i === d.iStatus ? "<td><span class='tag " + clsStatus(v) + "'>" + v + "</span></td>"
+      : "<td" + (typeof v === "number" || /%$/.test(v) ? " class='num'" : (d.largas && d.largas.includes(i) ? " class='larga'" : "")) + ">" + esc(v) + "</td>").join("") + "</tr>";
   $("#tabela_" + tipo).innerHTML = html + "</tbody></table>";
   const pg = $("#pag_" + tipo);
   pg.innerHTML = total === 0 ? "Nenhum registro" : "Exibindo " + (ini + 1) + "–" + Math.min(ini + S.porPagina, total) + " de " + total.toLocaleString("pt-BR") +
     " &nbsp; <button data-p='-1'>◀</button> Página " + S.pag[tipo] + " / " + paginas + " <button data-p='1'>▶</button>";
-  pg.querySelectorAll("button").forEach(b => b.onclick = () => {
-    const nv = S.pag[tipo] + Number(b.dataset.p);
-    if (nv >= 1 && nv <= paginas) { S.pag[tipo] = nv; desenharTabela(tipo); }
-  });
+  pg.querySelectorAll("button").forEach(b => b.onclick = () => { const nv = S.pag[tipo] + Number(b.dataset.p); if (nv >= 1 && nv <= paginas) { S.pag[tipo] = nv; desenharTabela(tipo); } });
 }
 function esc(s) { return String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;"); }
 
-/* ---------- Exportações ---------- */
 const numPct = v => v === null || v === undefined ? "" : Number((v * 100).toFixed(1)) / 100;
 const COLS_N = ["Grupo padrão", "Status correspondência", "Ordem semelhante", "Descrição OM encontrada", "Local OM encontrado", "Confiança", "Critério de correspondência", "Candidatos compatíveis", "Classificação da atividade"];
 const COLS_OO = ["Status correspondência", "Ordem semelhante", "Descrição OM encontrada", "Local OM encontrado", "Confiança", "Critério de correspondência", "Candidatos compatíveis"];
@@ -1391,36 +1415,31 @@ async function exportarXlsx() {
   const resumo = [["Indicador", "Resultado"], ["Notas analisadas", r.notas], ["Notas com correspondência", r.comCorrespondencia],
     ["Notas - correspondência forte", r.fortes], ["Notas - correspondência provável", r.provaveis], ["Notas - sem correspondência", r.sem],
     ["Linhas de ordens analisadas", S.resultado.ordens.length]];
-  if (S.oo) resumo.push(["Ordens × Ordens - fortes", S.oo.resumo.fortes], ["Ordens × Ordens - prováveis", S.oo.resumo.provaveis], ["Ordens × Ordens - sem correspondência", S.oo.resumo.sem]);
-  if (S.oe) resumo.push(["Ordens × Encerradas - fortes", S.oe.resumo.fortes], ["Ordens × Encerradas - prováveis", S.oe.resumo.provaveis],
-    ["Ordens × Encerradas - sem resultado ou não comparadas", S.oe.resumo.sem], ["Datas inválidas em Ordens", S.oe.resumo.invalidasO], ["Datas inválidas em Encerradas", S.oe.resumo.invalidasE]);
+  if (S.oo) resumo.push(["Ordens carteira × Ordens carteira - fortes", S.oo.resumo.fortes], ["Ordens carteira × Ordens carteira - prováveis", S.oo.resumo.provaveis], ["Ordens carteira × Ordens carteira - sem correspondência", S.oo.resumo.sem]);
+  if (S.oe) resumo.push(["Ordens na carteira × Ordens encerradas - fortes", S.oe.resumo.fortes], ["Ordens na carteira × Ordens encerradas - prováveis", S.oe.resumo.provaveis],
+    ["Ordens na carteira × Ordens encerradas - sem resultado ou não comparadas", S.oe.resumo.sem], ["Datas inválidas em Ordens", S.oe.resumo.invalidasO], ["Datas inválidas em Encerradas", S.oe.resumo.invalidasE]);
   resumo.push([], ["Confiança base", S.regras.parametros.confiancaBase], ["Peso da similaridade", S.regras.parametros.pesoSimilaridade],
     ["Limite forte", S.regras.parametros.limiteForte], ["Gerado em", new Date().toLocaleString("pt-BR")]);
-
   const abaN = [S.notas.cabecalho.concat(COLS_N)];
   for (const l of S.resultado.linhas) abaN.push(l.origem.concat([l.grupo, l.status, l.ordemSemelhante, l.descricaoOM, l.localOM, numPct(l.confianca), l.criterio, l.candidatos, l.classificacao]));
-
   const largura = S.ordens.cabecalho.length;
-  const cabO = S.ordens.cabecalho.concat(["Grupo padrão", "Classificação da atividade"], S.oo ? COLS_OO : [], S.oe ? COLS_OE : []);
-  const abaO = [cabO];
+  const abaO = [S.ordens.cabecalho.concat(["Grupo padrão", "Classificação da atividade"], S.oo ? COLS_OO : [], S.oe ? COLS_OE : [])];
   S.resultado.ordens.forEach((o, i) => {
     const orig = o.origem.slice(0, largura); while (orig.length < largura) orig.push("");
     abaO.push(orig.concat([o.grupo, o.classificacao], S.oo ? vOO(S.oo.linhas[i]) : [], S.oe ? vOE(S.oe.linhas[i]) : []));
   });
-  await gerarXlsx([{ nome: "Resumo", matriz: resumo }, { nome: "Notas", matriz: abaN }, { nome: "Ordens", matriz: abaO }],
-    "Radar_Carteira_" + carimbo() + ".xlsx");
+  await gerarXlsx([{ nome: "Resumo", matriz: resumo }, { nome: "Notas", matriz: abaN }, { nome: "Ordens", matriz: abaO }], "Radar_Carteira_" + carimbo() + ".xlsx");
 }
 function exportarCsv(tipo) {
   const d = DEF[tipo];
   const m = [d.cab].concat(filtrar(tipo).map(l => d.cel(l).map(v => typeof v === "string" ? v.replace(/^(\d+)\.(\d)%$/, "$1,$2%") : v)));
-  gerarCsv(m, { notas: "Notas_x_Ordens_", oo: "Ordens_x_Ordens_", oe: "Ordens_x_Encerradas_" }[tipo] + carimbo() + ".csv");
+  gerarCsv(m, { notas: "Notas_sem_planejamento_x_Ordens_", oo: "Ordens_duplicidade_", oe: "Ordens_x_Encerradas_" }[tipo] + carimbo() + ".csv");
 }
 function carimbo() {
   const d = new Date(), p = x => String(x).padStart(2, "0");
   return d.getFullYear() + p(d.getMonth() + 1) + p(d.getDate()) + "_" + p(d.getHours()) + p(d.getMinutes());
 }
 
-/* ---------- Editor de regras ---------- */
 function abrirRegras() {
   $("#modalRegras").style.display = "flex";
   $("#pConf").value = S.regras.parametros.confiancaBase;
@@ -1448,7 +1467,6 @@ function gravarRegras() {
   } catch (e) { alert("Formato inválido: " + e.message); }
 }
 
-/* ---------- Eventos ---------- */
 document.addEventListener("change", e => {
   const m = e.target.dataset.map;
   if (m) { const [t, c] = m.split("|"); S[t].mapa[c] = parseInt(e.target.value, 10); render(t); }
@@ -1476,6 +1494,405 @@ window.addEventListener("DOMContentLoaded", () => {
     z.ondragleave = () => z.classList.remove("ativo");
     z.ondrop = ev => { ev.preventDefault(); z.classList.remove("ativo"); const f = ev.dataTransfer.files[0]; if (f) carregar(z.dataset.tipo, f); };
   });
+});
+</script>
+<script>/* ==========================================================================
+   GUIAS DE ANÁLISE — v9: cores corporativas, filtros interativos e exportação
+   ========================================================================== */
+const COR_F = "#BB133E", COR_P = "#FFC000", COR_S = "#69BE28", COR_X = "#f97316";
+const CORES_STATUS = { "Correspondência forte": COR_F, "Correspondência provável": COR_P, "Sem correspondência": COR_S, "Data inválida / dados insuficientes": COR_X };
+const TXT_SOBRE = { "Correspondência forte": "#ffffff", "Correspondência provável": "#1a1a1a", "Sem correspondência": "#0b1a05", "Data inválida / dados insuficientes": "#1a1a1a" };
+const ST_F = "Correspondência forte", ST_P = "Correspondência provável", ST_S = "Sem correspondência", ST_X = "Data inválida / dados insuficientes";
+function escA(s) { return String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;"); }
+function fmtN(n) { return Number(n).toLocaleString("pt-BR"); }
+function fmtP(x) { return (x * 100).toLocaleString("pt-BR", { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + "%"; }
+function fmtMoeda(x) { return Number(x).toLocaleString("pt-BR", { minimumFractionDigits: 0, maximumFractionDigits: 0 }); }
+function statusGrupo(s) { return s === ST_F || s === ST_P || s === ST_S ? s : ST_X; }
+function paraNumero(v) {
+  if (v === null || v === undefined || v === "") return null;
+  if (typeof v === "number") return isFinite(v) ? v : null;
+  let s = String(v).replace(/R\$|\s/g, "");
+  if (s.includes(",")) s = s.replace(/\./g, "").replace(",", ".");
+  const n = Number(s);
+  return isFinite(n) ? n : null;
+}
+
+/* ---------- Idade da nota: coluna "Idade" ou calculada a partir de uma data ---------- */
+const N_IDADE = ["Idade da nota", "Idade nota", "Idade"];
+const N_DATA_NOTA = ["Data da nota", "Data nota", "Data de criação da nota", "Data de criação", "Data criação", "Criado em", "Data de abertura"];
+function idadeNota(origem) {
+  const i = colX("notas", N_IDADE);
+  if (i >= 0) return paraNumero(origem[i]);
+  const j = colX("notas", N_DATA_NOTA);
+  if (j >= 0) {
+    const d = diaExcel(origem[j]);
+    if (!d) return null;
+    const hoje = Math.floor(Date.now() / 86400000) + 25569;
+    return hoje - d;
+  }
+  return null;
+}
+function origemIdade() {
+  if (colX("notas", N_IDADE) >= 0) return "coluna “" + S.notas.cabecalho[colX("notas", N_IDADE)] + "”";
+  if (colX("notas", N_DATA_NOTA) >= 0) return "calculada de “" + S.notas.cabecalho[colX("notas", N_DATA_NOTA)] + "”";
+  return "";
+}
+const N_CUSTO = ["Custo planejado materiais", "Custo planejado material", "Custo planejado"];
+
+/* ---------- Definição dos filtros por guia ---------- */
+const FILTROS = {
+  notas: [
+    { id: "plan", tipo: "sel", rot: "Planejador" },
+    { id: "idade", tipo: "faixa", rot: "Idade da nota (dias)" },
+    { id: "conf", tipo: "faixa", rot: "Confiança (%)", pct: true }
+  ],
+  oo: [
+    { id: "ga", tipo: "sel", rot: "GA (Gerência de área)" },
+    { id: "status", tipo: "sel", rot: "Status correspondência" },
+    { id: "plan", tipo: "sel", rot: "Planejador" },
+    { id: "funcao", tipo: "sel", rot: "Função" },
+    { id: "tipo", tipo: "sel", rot: "Tipo OM" },
+    { id: "range", tipo: "sel", rot: "Range IMOS vencido" },
+    { id: "custo", tipo: "faixa", rot: "Custo planejado materiais" },
+    { id: "conf", tipo: "faixa", rot: "Confiança (%)", pct: true }
+  ],
+  oe: [
+    { id: "ga", tipo: "sel", rot: "GA (Gerência de área)" },
+    { id: "status", tipo: "sel", rot: "Status correspondência - encerradas" },
+    { id: "plan", tipo: "sel", rot: "Planejador" },
+    { id: "funcao", tipo: "sel", rot: "Função" },
+    { id: "tipo", tipo: "sel", rot: "Tipo OM" },
+    { id: "tipoEnc", tipo: "sel", rot: "Tipo de ordem - encerradas" },
+    { id: "range", tipo: "sel", rot: "Range IMOS vencido" },
+    { id: "custo", tipo: "faixa", rot: "Custo planejado materiais" },
+    { id: "conf", tipo: "faixa", rot: "Confiança - encerradas (%)", pct: true }
+  ]
+};
+
+/* Estado de cada guia: linhas enriquecidas, valores dos filtros e paginação */
+const G = { notas: null, oo: null, oe: null };
+
+function montarLinhasGuia(t) {
+  if (t === "notas") {
+    return S.resultado.linhas.map(l => ({
+      l, status: l.status,
+      plan: String(vX(l.origem, "notas", N_PLAN)).trim(),
+      idade: idadeNota(l.origem),
+      conf: l.confianca === null || l.confianca === undefined ? null : l.confianca * 100
+    }));
+  }
+  const R = t === "oo" ? S.oo : S.oe;
+  if (!R) return null;
+  return linhasDe(t).map(l => {
+    const o = l.base.origem;
+    return {
+      l, status: l.status,
+      ga: String(vX(o, "ordens", N_GA)).trim(),
+      plan: String(vX(o, "ordens", N_PLAN)).trim(),
+      funcao: String(vX(o, "ordens", N_FUNCAO)).trim(),
+      tipo: String(vX(o, "ordens", N_TIPO)).trim(),
+      tipoEnc: t === "oe" ? String(l.tipo || "").trim() : "",
+      range: String(vX(o, "ordens", N_RANGE)).trim(),
+      custo: paraNumero(vX(o, "ordens", N_CUSTO)),
+      conf: l.confianca === null || l.confianca === undefined ? null : l.confianca * 100
+    };
+  });
+}
+
+function prepararGuia(t) {
+  const linhas = montarLinhasGuia(t);
+  if (!linhas) return null;
+  const est = { linhas, f: {}, lim: {}, pag: 1 };
+  for (const F of FILTROS[t]) {
+    if (F.tipo === "sel") {
+      const vals = new Set(linhas.map(r => r[F.id] === "" ? "(vazio)" : r[F.id]));
+      est.lim[F.id] = Array.from(vals).sort((a, b) => String(a).localeCompare(String(b), "pt-BR", { numeric: true }));
+      est.f[F.id] = "";
+    } else {
+      const nums = linhas.map(r => r[F.id]).filter(v => v !== null && v !== undefined);
+      let mn = nums.length ? Math.min(...nums) : 0, mx = nums.length ? Math.max(...nums) : 0;
+      if (F.pct) { mn = Math.floor(mn * 10) / 10; mx = Math.ceil(mx * 10) / 10; }
+      else { mn = Math.floor(mn); mx = Math.ceil(mx); }
+      est.lim[F.id] = { mn, mx, vazio: !nums.length };
+      est.f[F.id] = { de: mn, ate: mx };
+    }
+  }
+  return est;
+}
+
+function aplicarFiltros(t) {
+  const est = G[t];
+  return est.linhas.filter(r => {
+    for (const F of FILTROS[t]) {
+      const v = est.f[F.id];
+      if (F.tipo === "sel") {
+        if (!v) continue;
+        if (F.id === "status") { if (statusGrupo(r.status) !== v) return false; continue; }
+        const rv = r[F.id] === "" ? "(vazio)" : r[F.id];
+        if (rv !== v) return false;
+      } else {
+        const L = est.lim[F.id];
+        const ativo = v.de > L.mn || v.ate < L.mx;
+        if (!ativo) continue;
+        const x = r[F.id];
+        if (x === null || x === undefined) return false;
+        if (x < v.de - 1e-9 || x > v.ate + 1e-9) return false;
+      }
+    }
+    return true;
+  });
+}
+
+function resumoGuia(linhas) {
+  const rosca = new Map();
+  for (const r of linhas) { const s = statusGrupo(r.status); rosca.set(s, (rosca.get(s) || 0) + 1); }
+  const porPlan = new Map();
+  for (const r of linhas) {
+    if (r.status !== ST_F && r.status !== ST_P) continue;
+    const p = r.plan || "(vazio)";
+    if (!porPlan.has(p)) porPlan.set(p, { f: 0, p: 0 });
+    porPlan.get(p)[r.status === ST_F ? "f" : "p"]++;
+  }
+  const tabela = Array.from(porPlan.entries()).map(([nome, v]) => ({ nome, f: v.f, p: v.p, t: v.f + v.p }))
+    .sort((a, b) => b.t - a.t || b.f - a.f || a.nome.localeCompare(b.nome, "pt-BR"));
+  return { rosca, tabela, total: linhas.length };
+}
+
+/* ---------- Gráfico de rosca ---------- */
+function svgRosca(mapa, total, unidade) {
+  const ordem = [ST_F, ST_P, ST_S, ST_X].filter(k => mapa.get(k));
+  if (!total) return "<div class='vazio'>Nenhum registro com os filtros aplicados.</div>";
+  const R = 110, r = 68, cx = 130, cy = 130;
+  let ang = -Math.PI / 2, arcos = "", rotulos = "";
+  for (const k of ordem) {
+    const v = mapa.get(k), frac = v / total, a2 = ang + frac * 2 * Math.PI, grande = frac > 0.5 ? 1 : 0;
+    const p = (rad, a) => [cx + rad * Math.cos(a), cy + rad * Math.sin(a)].map(n => n.toFixed(2)).join(",");
+    const d = frac >= 0.9999
+      ? `M${cx},${cy - R} A${R},${R} 0 1 1 ${cx - 0.01},${cy - R} L${cx - 0.01},${cy - r} A${r},${r} 0 1 0 ${cx},${cy - r} Z`
+      : `M${p(R, ang)} A${R},${R} 0 ${grande} 1 ${p(R, a2)} L${p(r, a2)} A${r},${r} 0 ${grande} 0 ${p(r, ang)} Z`;
+    arcos += `<path d="${d}" fill="${CORES_STATUS[k]}" stroke="#04122a" stroke-width="2"><title>${k}: ${fmtN(v)} (${fmtP(frac)})</title></path>`;
+    if (frac >= 0.04) {
+      const am = frac >= 0.9999 ? -Math.PI / 2 : (ang + a2) / 2, rm = (R + r) / 2;
+      rotulos += `<text x="${(cx + rm * Math.cos(am)).toFixed(1)}" y="${(cy + rm * Math.sin(am) + 4).toFixed(1)}" text-anchor="middle" class="rotRosca" style="fill:${TXT_SOBRE[k]}">${fmtP(frac)}</text>`;
+    }
+    ang = a2;
+  }
+  const legenda = ordem.map(k => `<div class="legItem"><i style="background:${CORES_STATUS[k]}"></i><span>${k}</span><b>${fmtN(mapa.get(k))}</b><em>${fmtP(mapa.get(k) / total)}</em></div>`).join("");
+  return `<div class="roscaWrap"><svg viewBox="0 0 260 260" class="roscaSvg"><circle cx="${cx}" cy="${cy}" r="${R + 8}" fill="none" stroke="rgba(34,211,238,.18)" stroke-width="1"/>${arcos}${rotulos}
+    <text x="${cx}" y="${cy - 4}" text-anchor="middle" class="roscaTot">${fmtN(total)}</text><text x="${cx}" y="${cy + 18}" text-anchor="middle" class="roscaSub">${unidade}</text></svg>
+    <div class="legenda">${legenda}</div></div>`;
+}
+
+/* ---------- Tabela por planejador ---------- */
+function htmlTabelaPlan(tab) {
+  if (!tab.length) return "<div class='vazio'>Nenhuma correspondência forte ou provável com os filtros aplicados.</div>";
+  const tf = tab.reduce((s, x) => s + x.f, 0), tp = tab.reduce((s, x) => s + x.p, 0), max = tab[0].t;
+  let h = `<table class='tab tabPlan'><thead><tr><th>Planejador</th><th><i class="pt" style="background:${COR_F}"></i>Corresp. forte</th><th><i class="pt" style="background:${COR_P}"></i>Corresp. provável</th><th>Total geral</th></tr></thead><tbody>`;
+  for (const x of tab)
+    h += `<tr><td>${escA(x.nome)}</td><td class='num'>${fmtN(x.f)}</td><td class='num'>${fmtN(x.p)}</td><td class='num'><div class='barraTot'><span style='width:${(x.t / max * 100).toFixed(1)}%'></span><b>${fmtN(x.t)}</b></div></td></tr>`;
+  return h + `<tr class='total'><td>Total geral</td><td class='num'>${fmtN(tf)}</td><td class='num'>${fmtN(tp)}</td><td class='num'>${fmtN(tf + tp)}</td></tr></tbody></table>`;
+}
+
+/* ---------- Colunas 100% empilhadas ---------- */
+function svgColunas100(tab) {
+  if (!tab.length) return "<div class='vazio'>Sem dados para o gráfico com os filtros aplicados.</div>";
+  const n = tab.length, larg = 46, esp = 14, mE = 46, mT = 16, alt = 300, mB = 150;
+  const W = Math.max(mE + n * (larg + esp) + 20, 700), H = mT + alt + mB;
+  let g = "";
+  for (let k = 0; k <= 4; k++) { const y = mT + alt - (alt * k / 4); g += `<line x1="${mE}" x2="${W - 10}" y1="${y}" y2="${y}" class="grade"/><text x="${mE - 8}" y="${y + 4}" text-anchor="end" class="eixo">${k * 25}%</text>`; }
+  tab.forEach((x, i) => {
+    const x0 = mE + 10 + i * (larg + esp), hf = x.t ? alt * x.f / x.t : 0, hp = alt - hf, yp = mT, yf = mT + hp;
+    if (hp > 0) g += `<rect x="${x0}" y="${yp}" width="${larg}" height="${hp.toFixed(1)}" rx="3" fill="${COR_P}"><title>${escA(x.nome)} — provável: ${fmtN(x.p)} (${fmtP(x.p / x.t)})</title></rect>`;
+    if (hf > 0) g += `<rect x="${x0}" y="${yf.toFixed(1)}" width="${larg}" height="${hf.toFixed(1)}" rx="3" fill="${COR_F}"><title>${escA(x.nome)} — forte: ${fmtN(x.f)} (${fmtP(x.f / x.t)})</title></rect>`;
+    if (hp >= 18) g += `<text x="${x0 + larg / 2}" y="${yp + hp / 2 + 4}" text-anchor="middle" class="rotCol" style="fill:${TXT_SOBRE[ST_P]}">${Math.round(x.p / x.t * 100)}%</text>`;
+    if (hf >= 18) g += `<text x="${x0 + larg / 2}" y="${yf + hf / 2 + 4}" text-anchor="middle" class="rotCol" style="fill:${TXT_SOBRE[ST_F]}">${Math.round(x.f / x.t * 100)}%</text>`;
+    const nome = x.nome.length > 24 ? x.nome.slice(0, 23) + "…" : x.nome;
+    g += `<text transform="translate(${x0 + larg / 2 + 4},${mT + alt + 10}) rotate(-50)" text-anchor="end" class="eixo"><title>${escA(x.nome)} (${fmtN(x.t)})</title>${escA(nome)}</text>`;
+  });
+  return `<div class="legenda horiz"><div class="legItem"><i style="background:${COR_F}"></i><span>Correspondência forte</span></div><div class="legItem"><i style="background:${COR_P}"></i><span>Correspondência provável</span></div></div>
+    <div class="colWrap"><svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" class="colSvg">${g}</svg></div>`;
+}
+
+/* ---------- Painel de filtros ---------- */
+function fmtFaixa(F, v) {
+  if (F.pct) return v.toLocaleString("pt-BR", { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + "%";
+  if (F.id === "custo") return "R$ " + fmtMoeda(v);
+  return fmtN(Math.round(v));
+}
+function passoFaixa(F, L) {
+  if (F.pct) return 0.1;
+  const span = L.mx - L.mn;
+  if (F.id === "custo") return span > 1000 ? Math.max(1, Math.round(span / 1000)) : 1;
+  return 1;
+}
+function htmlFiltros(t) {
+  const est = G[t];
+  let h = `<div class="painelFiltros"><div class="pfTopo"><span class="pfTit">Filtros</span><span class="pfCont" id="pfCont_${t}"></span><button class="sec mini2" data-limpar="${t}">Limpar filtros</button></div><div class="pfGrade">`;
+  for (const F of FILTROS[t]) {
+    if (F.tipo === "sel") {
+      const ops = est.lim[F.id];
+      const rotOp = v => F.id === "status" ? v : v;
+      const lista = F.id === "status" ? [ST_F, ST_P, ST_S, ST_X].filter(s => est.linhas.some(r => statusGrupo(r.status) === s)) : ops;
+      h += `<label class="mini">${F.rot}<select data-gf="${t}|${F.id}"><option value="">Todos</option>` +
+        lista.map(v => `<option value="${escA(v)}">${escA(rotOp(v))}</option>`).join("") + `</select></label>`;
+    } else {
+      const L = est.lim[F.id];
+      if (L.vazio) {
+        const extra = F.id === "idade" ? " Inclua na base de notas uma coluna “Idade da nota” ou a data de criação da nota." : "";
+        h += `<div class="faixaBox desab"><span class="mini">${F.rot}</span><div class="faixaInfo">Coluna não encontrada na base.${extra}</div></div>`;
+        continue;
+      }
+      const passo = passoFaixa(F, L);
+      const info = F.id === "idade" && origemIdade() ? `<small class="faixaOrig">${origemIdade()}</small>` : "";
+      h += `<div class="faixaBox" data-faixa="${t}|${F.id}"><span class="mini">${F.rot}${info}</span>
+        <div class="faixaVals"><span data-de>${fmtFaixa(F, L.mn)}</span><span data-ate>${fmtFaixa(F, L.mx)}</span></div>
+        <div class="faixa"><div class="faixaTrilho"></div><div class="faixaSel"></div>
+          <input type="range" min="${L.mn}" max="${L.mx}" step="${passo}" value="${L.mn}" data-lado="de">
+          <input type="range" min="${L.mn}" max="${L.mx}" step="${passo}" value="${L.mx}" data-lado="ate"></div>
+        <div class="faixaNums"><input type="number" step="${passo}" value="${L.mn}" data-num="de"><span>até</span><input type="number" step="${passo}" value="${L.mx}" data-num="ate"></div></div>`;
+    }
+  }
+  return h + `</div></div>`;
+}
+function atualizarFaixaVisual(box, F, L, v) {
+  const span = (L.mx - L.mn) || 1;
+  const a = (v.de - L.mn) / span * 100, b = (v.ate - L.mn) / span * 100;
+  box.querySelector(".faixaSel").style.left = a + "%";
+  box.querySelector(".faixaSel").style.width = Math.max(0, b - a) + "%";
+  box.querySelector("[data-de]").textContent = fmtFaixa(F, v.de);
+  box.querySelector("[data-ate]").textContent = fmtFaixa(F, v.ate);
+  box.classList.toggle("ativoF", v.de > L.mn || v.ate < L.mx);
+}
+function ligarFiltros(t) {
+  const alvo = document.getElementById("corpo_" + t);
+  alvo.querySelectorAll("select[data-gf]").forEach(sel => sel.onchange = () => {
+    const [, id] = sel.dataset.gf.split("|");
+    G[t].f[id] = sel.value; G[t].pag = 1; renderGuia(t);
+  });
+  alvo.querySelectorAll(".faixaBox[data-faixa]").forEach(box => {
+    const [, id] = box.dataset.faixa.split("|");
+    const F = FILTROS[t].find(x => x.id === id), L = G[t].lim[id];
+    const rDe = box.querySelector('[data-lado="de"]'), rAte = box.querySelector('[data-lado="ate"]');
+    const nDe = box.querySelector('[data-num="de"]'), nAte = box.querySelector('[data-num="ate"]');
+    let timer = null;
+    const aplicar = (de, ate, origem) => {
+      de = Math.max(L.mn, Math.min(+de, L.mx)); ate = Math.max(L.mn, Math.min(+ate, L.mx));
+      if (de > ate) { if (origem === "de") ate = de; else de = ate; }
+      G[t].f[id] = { de, ate };
+      rDe.value = de; rAte.value = ate; nDe.value = de; nAte.value = ate;
+      atualizarFaixaVisual(box, F, L, G[t].f[id]);
+      clearTimeout(timer); timer = setTimeout(() => { G[t].pag = 1; renderGuia(t); }, 120);
+    };
+    rDe.oninput = () => aplicar(rDe.value, rAte.value, "de");
+    rAte.oninput = () => aplicar(rDe.value, rAte.value, "ate");
+    nDe.onchange = () => aplicar(nDe.value, nAte.value, "de");
+    nAte.onchange = () => aplicar(nDe.value, nAte.value, "ate");
+    atualizarFaixaVisual(box, F, L, G[t].f[id]);
+  });
+  alvo.querySelector(`[data-limpar="${t}"]`).onclick = () => { G[t] = prepararGuia(t); estruturaGuia(t); };
+  alvo.querySelector(`[data-exp-plan="${t}"]`).onclick = () => exportarPlanGuia(t);
+  alvo.querySelector(`[data-exp-det="${t}"]`).onclick = () => exportarDetGuia(t);
+}
+
+/* ---------- Estrutura e renderização ---------- */
+const TITULOS_GUIA = {
+  notas: { rosca: "Resumo notas sem planejamento x OMs na carteira", col: "Correspondências: Notas sem planejamento x OMs em carteira", un: "notas", det: "Detalhamento — notas sem planejamento × ordens na carteira" },
+  oo: { rosca: "Resumo OMs em carteira x OMs em carteira", col: "Correspondências: OMs em carteira x OMs em carteira", un: "ordens", det: "Detalhamento — ordens carteira × ordens carteira (duplicidade)" },
+  oe: { rosca: "Resumo OMs em carteira x OMs encerradas", col: "Correspondências: OMs em carteira x OMs encerradas", un: "ordens", det: "Detalhamento — ordens na carteira × ordens encerradas" }
+};
+function estruturaGuia(t) {
+  const alvo = document.getElementById("corpo_" + t), T = TITULOS_GUIA[t];
+  const temPlan = t === "notas" ? colX("notas", N_PLAN) >= 0 : colX("ordens", N_PLAN) >= 0;
+  const aviso = temPlan ? "" : "<div class='aviso' style='margin-bottom:12px'>Coluna <b>PLANEJADOR</b> não identificada na base — selecione-a em Processamento.</div>";
+  alvo.innerHTML = aviso + htmlFiltros(t) + `
+    <div class="gradeAnalise">
+      <div class="cartao mini"><h3 class="tituloGraf">${T.rosca}</h3><div id="g_rosca_${t}"></div></div>
+      <div class="cartao mini"><div class="cabGraf"><h3 class="tituloGraf">Correspondências fortes e prováveis por planejador</h3>
+        <button class="sec mini2" data-exp-plan="${t}">Exportar CSV</button></div>
+        <div class="tabWrap" style="max-height:420px" id="g_plan_${t}"></div></div>
+    </div>
+    <div class="cartao mini"><h3 class="tituloGraf">${T.col}</h3><div id="g_col_${t}"></div></div>
+    <div class="cartao mini"><div class="cabGraf"><h3 class="tituloGraf">${T.det}</h3>
+      <button class="sec mini2" data-exp-det="${t}">Exportar CSV (filtrado)</button></div>
+      <div class="tabWrap" id="g_det_${t}"></div><div class="pag" id="g_pag_${t}"></div></div>`;
+  ligarFiltros(t);
+  renderGuia(t);
+}
+function renderGuia(t) {
+  const filtradas = aplicarFiltros(t), R = resumoGuia(filtradas), T = TITULOS_GUIA[t];
+  G[t].filtradas = filtradas; G[t].resumo = R;
+  document.getElementById("g_rosca_" + t).innerHTML = svgRosca(R.rosca, R.total, T.un);
+  document.getElementById("g_plan_" + t).innerHTML = htmlTabelaPlan(R.tabela);
+  document.getElementById("g_col_" + t).innerHTML = svgColunas100(R.tabela);
+  const nAtivos = FILTROS[t].filter(F => {
+    const v = G[t].f[F.id];
+    if (F.tipo === "sel") return !!v;
+    const L = G[t].lim[F.id]; return !L.vazio && (v.de > L.mn || v.ate < L.mx);
+  }).length;
+  document.getElementById("pfCont_" + t).textContent = fmtN(filtradas.length) + " de " + fmtN(G[t].linhas.length) + " registros" + (nAtivos ? " · " + nAtivos + " filtro(s) ativo(s)" : "");
+  desenharDetGuia(t);
+}
+function desenharDetGuia(t) {
+  const d = DEF[t], dados = G[t].filtradas, por = 50;
+  const total = dados.length, paginas = Math.max(1, Math.ceil(total / por));
+  if (G[t].pag > paginas) G[t].pag = paginas;
+  const ini = (G[t].pag - 1) * por;
+  let html = "<table class='tab'><thead><tr>" + d.cab.map(h => "<th>" + h + "</th>").join("") + "</tr></thead><tbody>";
+  for (const r of dados.slice(ini, ini + por))
+    html += "<tr>" + d.cel(r.l).map((v, i) => i === d.iStatus ? "<td><span class='tag " + clsStatus(v) + "'>" + v + "</span></td>"
+      : "<td" + (typeof v === "number" || /%$/.test(v) ? " class='num'" : (d.largas && d.largas.includes(i) ? " class='larga'" : "")) + ">" + esc(v) + "</td>").join("") + "</tr>";
+  document.getElementById("g_det_" + t).innerHTML = html + "</tbody></table>";
+  const pg = document.getElementById("g_pag_" + t);
+  pg.innerHTML = total === 0 ? "Nenhum registro" : "Exibindo " + (ini + 1) + "–" + Math.min(ini + por, total) + " de " + fmtN(total) +
+    " &nbsp; <button data-p='-1'>◀</button> Página " + G[t].pag + " / " + paginas + " <button data-p='1'>▶</button>";
+  pg.querySelectorAll("button").forEach(b => b.onclick = () => { const nv = G[t].pag + Number(b.dataset.p); if (nv >= 1 && nv <= paginas) { G[t].pag = nv; desenharDetGuia(t); } });
+}
+
+/* ---------- Exportações ---------- */
+function descFiltros(t) {
+  return FILTROS[t].map(F => {
+    const v = G[t].f[F.id];
+    if (F.tipo === "sel") return v ? F.rot + ": " + v : null;
+    const L = G[t].lim[F.id];
+    return !L.vazio && (v.de > L.mn || v.ate < L.mx) ? F.rot + ": " + fmtFaixa(F, v.de) + " a " + fmtFaixa(F, v.ate) : null;
+  }).filter(Boolean).join(" | ") || "Sem filtros";
+}
+const PREF_GUIA = { notas: "Analise_notas_sem_planejamento_", oo: "Analise_ordens_x_ordens_", oe: "Analise_OMs_abertas_x_encerradas_" };
+function exportarPlanGuia(t) {
+  const tab = G[t].resumo.tabela;
+  const m = [["Filtros aplicados", descFiltros(t)], [], ["Planejador", "Correspondência forte", "Correspondência provável", "Total geral"]];
+  let tf = 0, tp = 0;
+  for (const x of tab) { m.push([x.nome, x.f, x.p, x.t]); tf += x.f; tp += x.p; }
+  m.push(["Total geral", tf, tp, tf + tp]);
+  gerarCsv(m, PREF_GUIA[t] + "por_planejador_" + carimbo() + ".csv");
+}
+function exportarDetGuia(t) {
+  const d = DEF[t];
+  const m = [d.cab].concat(G[t].filtradas.map(r => d.cel(r.l).map(v => typeof v === "string" ? v.replace(/^(\d+)\.(\d)%$/, "$1,$2%") : v)));
+  gerarCsv(m, PREF_GUIA[t] + "detalhamento_" + carimbo() + ".csv");
+}
+
+/* ---------- Montagem / navegação ---------- */
+function montarGuias() {
+  for (const t of ["notas", "oo", "oe"]) {
+    const alvo = document.getElementById("corpo_" + t), btn = document.querySelector(`.navItem[data-guia="${t}"]`);
+    G[t] = S.resultado ? prepararGuia(t) : null;
+    btn.classList.toggle("desab", !G[t]);
+    if (!G[t]) { alvo.innerHTML = "<div class='vazio'>Análise não processada. Carregue as bases e marque esta análise em <b>Processamento</b>.</div>"; continue; }
+    estruturaGuia(t);
+  }
+}
+function irGuia(g) {
+  const btn = document.querySelector(`.navItem[data-guia="${g}"]`);
+  if (btn && btn.classList.contains("desab") && g !== "proc") return;
+  document.querySelectorAll(".navItem").forEach(b => b.classList.toggle("ativo", b.dataset.guia === g));
+  document.querySelectorAll(".guia").forEach(s => s.style.display = s.id === "guia_" + g ? "block" : "none");
+  document.querySelector("header").style.display = document.querySelector(".fluxo").style.display = g === "proc" ? "" : "none";
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+window.addEventListener("DOMContentLoaded", () => {
+  document.querySelectorAll(".navItem").forEach(b => b.onclick = () => irGuia(b.dataset.guia));
+  montarGuias();
 });
 </script>
 </body>
