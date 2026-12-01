@@ -141,12 +141,12 @@ body{padding-left:250px}
 .tituloGuia{font-size:20px;margin:6px 0 4px;font-weight:800;letter-spacing:.5px}
 .tituloGuia span{background:linear-gradient(90deg,#22d3ee,#60a5fa);-webkit-background-clip:text;background-clip:text;color:transparent}
 .subGuia{color:var(--txt2);font-size:12.5px;margin:0 0 18px}
-.gradeAnalise{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:18px}.gradeAnalise>.cartao{min-width:0}
+.gradeAnalise{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:18px;align-items:start}.gradeAnalise>.cartao{min-width:0}
 @media(max-width:1200px){.gradeAnalise{grid-template-columns:1fr}}
 .cartao.mini{padding:16px 18px}
 .tituloGraf{margin:0 0 14px;font-size:13px;letter-spacing:1px;text-transform:uppercase;color:var(--neon)}
-.roscaWrap{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
-.roscaSvg{width:250px;height:250px;filter:drop-shadow(0 0 14px rgba(34,211,238,.18))}
+.roscaWrap{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.roscaSvg{width:210px;height:210px;filter:drop-shadow(0 0 14px rgba(34,211,238,.18))}
 .roscaTot{fill:#fff;font-size:28px;font-weight:800}
 .roscaSub{fill:var(--txt2);font-size:11px;letter-spacing:2px;text-transform:uppercase}
 .rotRosca{fill:#04122a;font-size:11px;font-weight:800}
@@ -1353,6 +1353,8 @@ const N_RANGE = ["Range IMOS VENCIDO"];
 const extrasOrdemAntes = o => [vX(o, "ordens", N_O_CENTRO), vX(o, "ordens", N_GA), vX(o, "ordens", N_PLAN)];
 const extrasOrdemDepois = o => [vX(o, "ordens", N_TIPO), vX(o, "ordens", N_STATUS_US), vX(o, "ordens", N_FUNCAO), vX(o, "ordens", N_IMOS), vX(o, "ordens", N_RANGE)];
 const CAB_O_ANTES = ["Centro_CT", "Gerência de área (GA)", "Planejador"];
+const N_CUSTO_O = ["Custo planejado materiais", "Custo planejado material", "Custo planejado"];
+function custoFmt(o) { const v = vX(o, "ordens", N_CUSTO_O); if (v === "" || v === null) return ""; const n = typeof v === "number" ? v : Number(String(v).replace(/R\$|\s/g, "").replace(/\.(?=\d{3}(\D|$))/g, "").replace(",", ".")); return isFinite(n) ? n : v; }
 const CAB_O_DEPOIS = ["Tipo OM", "Status Usuário", "Função", "IMOS vencido", "Range IMOS vencido"];
 const DEF = {
   notas: {
@@ -1363,18 +1365,18 @@ const DEF = {
     classe: l => l.classificacao, iStatus: 8, largas: [5, 10, 13]
   },
   oo: {
-    cab: [...CAB_O_ANTES, "Ordem", ...CAB_O_DEPOIS, "Descrição OM", "Local", "Grupo padrão", "Status", "Ordem semelhante", "Descrição OM encontrada", "Local OM encontrado", "Confiança", "Critério", "Cand."],
-    cel: l => [...extrasOrdemAntes(l.base.origem), l.base.ordem, ...extrasOrdemDepois(l.base.origem),
+    cab: [...CAB_O_ANTES, "Ordem", "Custo planejado materiais", ...CAB_O_DEPOIS, "Descrição OM", "Local", "Grupo padrão", "Status", "Ordem semelhante", "Descrição OM encontrada", "Local OM encontrado", "Confiança", "Critério", "Cand."],
+    cel: l => [...extrasOrdemAntes(l.base.origem), l.base.ordem, custoFmt(l.base.origem), ...extrasOrdemDepois(l.base.origem),
       l.base.descricao, l.base.local, l.base.grupo, l.status, l.ordem, l.descricao, l.local, pct(l.confianca), l.criterio, l.candidatos],
     busca: l => extrasOrdemAntes(l.base.origem).join(" ") + " " + l.base.ordem + " " + extrasOrdemDepois(l.base.origem).join(" ") + " " + l.base.descricao + " " + l.base.local + " " + l.ordem + " " + l.descricao + " " + l.base.grupo,
-    classe: l => l.base.classificacao, iStatus: 12, largas: [9, 14, 18]
+    classe: l => l.base.classificacao, iStatus: 13, largas: [10, 15, 19], iCusto: 4
   },
   oe: {
-    cab: [...CAB_O_ANTES, "Ordem", ...CAB_O_DEPOIS, "Descrição OM", "Local", "Entrada OM", "Status", "Ordem encerrada", "Descrição encontrada", "Local encontrado", "Confiança", "Início real", "Tipo encerrada", "Criação OM", "Centro de trabalho", "Cand.", "Critério"],
-    cel: l => [...extrasOrdemAntes(l.base.origem), l.base.ordem, ...extrasOrdemDepois(l.base.origem),
+    cab: [...CAB_O_ANTES, "Ordem", "Custo planejado materiais", ...CAB_O_DEPOIS, "Descrição OM", "Local", "Entrada OM", "Status", "Ordem encerrada", "Descrição encontrada", "Local encontrado", "Confiança", "Início real", "Tipo encerrada", "Criação OM", "Centro de trabalho", "Cand.", "Critério"],
+    cel: l => [...extrasOrdemAntes(l.base.origem), l.base.ordem, custoFmt(l.base.origem), ...extrasOrdemDepois(l.base.origem),
       l.base.descricao, l.base.local, dataTexto(diaExcel(l.base.dataEntrada)), l.status, l.ordem, l.descricao, l.local, pct(l.confianca), l.inicioReal, l.tipo, l.criacao, l.centro, l.candidatos, l.criterio],
     busca: l => extrasOrdemAntes(l.base.origem).join(" ") + " " + l.base.ordem + " " + extrasOrdemDepois(l.base.origem).join(" ") + " " + l.base.descricao + " " + l.base.local + " " + l.ordem + " " + l.descricao + " " + l.centro,
-    classe: l => l.base.classificacao, iStatus: 12, largas: [9, 14, 22]
+    classe: l => l.base.classificacao, iStatus: 13, largas: [10, 15, 23], iCusto: 4
   }
 };
 function filtrar(tipo) {
@@ -1394,7 +1396,7 @@ function desenharTabela(tipo) {
   let html = "<table class='tab'><thead><tr>" + d.cab.map(h => "<th>" + h + "</th>").join("") + "</tr></thead><tbody>";
   for (const l of dados.slice(ini, ini + S.porPagina))
     html += "<tr>" + d.cel(l).map((v, i) => i === d.iStatus ? "<td><span class='tag " + clsStatus(v) + "'>" + v + "</span></td>"
-      : "<td" + (typeof v === "number" || /%$/.test(v) ? " class='num'" : (d.largas && d.largas.includes(i) ? " class='larga'" : "")) + ">" + esc(v) + "</td>").join("") + "</tr>";
+      : "<td" + (typeof v === "number" || /%$/.test(v) ? " class='num'" : (d.largas && d.largas.includes(i) ? " class='larga'" : "")) + ">" + (i === d.iCusto && typeof v === "number" ? "R$ " + v.toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : esc(v)) + "</td>").join("") + "</tr>";
   $("#tabela_" + tipo).innerHTML = html + "</tbody></table>";
   const pg = $("#pag_" + tipo);
   pg.innerHTML = total === 0 ? "Nenhum registro" : "Exibindo " + (ini + 1) + "–" + Math.min(ini + S.porPagina, total) + " de " + total.toLocaleString("pt-BR") +
@@ -1432,7 +1434,7 @@ async function exportarXlsx() {
 }
 function exportarCsv(tipo) {
   const d = DEF[tipo];
-  const m = [d.cab].concat(filtrar(tipo).map(l => d.cel(l).map(v => typeof v === "string" ? v.replace(/^(\d+)\.(\d)%$/, "$1,$2%") : v)));
+  const m = [d.cab].concat(filtrar(tipo).map(l => d.cel(l).map(v => typeof v === "string" ? v.replace(/^(\d+)\.(\d)%$/, "$1,$2%") : (typeof v === "number" ? String(v).replace(".", ",") : v))));
   gerarCsv(m, { notas: "Notas_sem_planejamento_x_Ordens_", oo: "Ordens_duplicidade_", oe: "Ordens_x_Encerradas_" }[tipo] + carimbo() + ".csv");
 }
 function carimbo() {
@@ -1713,6 +1715,33 @@ function svgColunas100(tab) {
     <div class="colWrap"><svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" class="colSvg">${g}</svg></div>`;
 }
 
+/* ---------- Custo planejado materiais por GA ---------- */
+function fmtRS(v) { return "R$ " + Number(v).toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+function custoPorGA(linhas) {
+  const m = new Map();
+  for (const r of linhas) {
+    const ga = r.ga || "(vazio)";
+    if (!m.has(ga)) m.set(ga, { custo: 0, qtd: 0 });
+    const x = m.get(ga); x.qtd++; if (r.custo !== null && r.custo !== undefined) x.custo += r.custo;
+  }
+  return Array.from(m.entries()).map(([ga, v]) => ({ ga, custo: v.custo, qtd: v.qtd })).sort((a, b) => b.custo - a.custo || a.ga.localeCompare(b.ga, "pt-BR"));
+}
+function htmlCustoGA(tab) {
+  if (!tab.length) return "<div class='vazio'>Nenhum registro com os filtros aplicados.</div>";
+  const tot = tab.reduce((s, x) => s + x.custo, 0), tq = tab.reduce((s, x) => s + x.qtd, 0);
+  let h = "<table class='tab tabPlan'><thead><tr><th>Gerência (GA)</th><th>Ordens</th><th>Custo planejado materiais</th></tr></thead><tbody>";
+  for (const x of tab) h += `<tr><td>${escA(x.ga)}</td><td class='num'>${fmtN(x.qtd)}</td><td class='num'>${fmtRS(x.custo)}</td></tr>`;
+  return h + `<tr class='total'><td>Total geral</td><td class='num'>${fmtN(tq)}</td><td class='num'>${fmtRS(tot)}</td></tr></tbody></table>`;
+}
+function exportarGAGuia(t) {
+  const tab = G[t].custoGA || [];
+  const m = [["Filtros aplicados", descFiltros(t)], [], ["Gerência (GA)", "Ordens", "Custo planejado materiais"]];
+  let tot = 0, tq = 0;
+  for (const x of tab) { m.push([x.ga, x.qtd, x.custo.toFixed(2).replace(".", ",")]); tot += x.custo; tq += x.qtd; }
+  m.push(["Total geral", tq, tot.toFixed(2).replace(".", ",")]);
+  gerarCsv(m, PREF_GUIA[t] + "custo_por_GA_" + carimbo() + ".csv");
+}
+
 /* ---------- Painel de filtros ---------- */
 function fmtFaixa(F, v) {
   if (F.pct) return v.toLocaleString("pt-BR", { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + "%";
@@ -1792,6 +1821,7 @@ function ligarFiltros(t) {
   alvo.querySelector(`[data-limpar="${t}"]`).onclick = () => { G[t] = prepararGuia(t); estruturaGuia(t); };
   alvo.querySelector(`[data-exp-plan="${t}"]`).onclick = () => exportarPlanGuia(t);
   alvo.querySelector(`[data-exp-det="${t}"]`).onclick = () => exportarDetGuia(t);
+  const bGA = alvo.querySelector(`[data-exp-ga="${t}"]`); if (bGA) bGA.onclick = () => exportarGAGuia(t);
 }
 
 /* ---------- Estrutura e renderização ---------- */
@@ -1806,7 +1836,10 @@ function estruturaGuia(t) {
   const aviso = temPlan ? "" : "<div class='aviso' style='margin-bottom:12px'>Coluna <b>PLANEJADOR</b> não identificada na base — selecione-a em Processamento.</div>";
   alvo.innerHTML = aviso + htmlFiltros(t) + `
     <div class="gradeAnalise">
-      <div class="cartao mini"><h3 class="tituloGraf">${T.rosca}</h3><div id="g_rosca_${t}"></div></div>
+      <div class="cartao mini"><h3 class="tituloGraf">${T.rosca}</h3><div id="g_rosca_${t}"></div>
+  ${t === "notas" ? "" : `<div class="cabGraf" style="margin-top:16px"><h3 class="tituloGraf">Custo planejado materiais por gerência (GA)</h3>
+  <button class="sec mini2" data-exp-ga="${t}">Exportar CSV</button></div>
+  <div class="tabWrap" style="max-height:300px" id="g_ga_${t}"></div>`}</div>
       <div class="cartao mini"><div class="cabGraf"><h3 class="tituloGraf">Correspondências fortes e prováveis por planejador</h3>
         <button class="sec mini2" data-exp-plan="${t}">Exportar CSV</button></div>
         <div class="tabWrap" style="max-height:420px" id="g_plan_${t}"></div></div>
@@ -1824,6 +1857,7 @@ function renderGuia(t) {
   document.getElementById("g_rosca_" + t).innerHTML = svgRosca(R.rosca, R.total, T.un);
   document.getElementById("g_plan_" + t).innerHTML = htmlTabelaPlan(R.tabela);
   document.getElementById("g_col_" + t).innerHTML = svgColunas100(R.tabela);
+  if (t !== "notas") { G[t].custoGA = custoPorGA(filtradas); document.getElementById("g_ga_" + t).innerHTML = htmlCustoGA(G[t].custoGA); }
   const nAtivos = FILTROS[t].filter(F => {
     const v = G[t].f[F.id];
     if (F.tipo === "sel") return !!v;
@@ -1840,7 +1874,7 @@ function desenharDetGuia(t) {
   let html = "<table class='tab'><thead><tr>" + d.cab.map(h => "<th>" + h + "</th>").join("") + "</tr></thead><tbody>";
   for (const r of dados.slice(ini, ini + por))
     html += "<tr>" + d.cel(r.l).map((v, i) => i === d.iStatus ? "<td><span class='tag " + clsStatus(v) + "'>" + v + "</span></td>"
-      : "<td" + (typeof v === "number" || /%$/.test(v) ? " class='num'" : (d.largas && d.largas.includes(i) ? " class='larga'" : "")) + ">" + esc(v) + "</td>").join("") + "</tr>";
+      : "<td" + (typeof v === "number" || /%$/.test(v) ? " class='num'" : (d.largas && d.largas.includes(i) ? " class='larga'" : "")) + ">" + (i === d.iCusto && typeof v === "number" ? "R$ " + v.toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : esc(v)) + "</td>").join("") + "</tr>";
   document.getElementById("g_det_" + t).innerHTML = html + "</tbody></table>";
   const pg = document.getElementById("g_pag_" + t);
   pg.innerHTML = total === 0 ? "Nenhum registro" : "Exibindo " + (ini + 1) + "–" + Math.min(ini + por, total) + " de " + fmtN(total) +
@@ -1868,7 +1902,7 @@ function exportarPlanGuia(t) {
 }
 function exportarDetGuia(t) {
   const d = DEF[t];
-  const m = [d.cab].concat(G[t].filtradas.map(r => d.cel(r.l).map(v => typeof v === "string" ? v.replace(/^(\d+)\.(\d)%$/, "$1,$2%") : v)));
+  const m = [d.cab].concat(G[t].filtradas.map(r => d.cel(r.l).map(v => typeof v === "string" ? v.replace(/^(\d+)\.(\d)%$/, "$1,$2%") : (typeof v === "number" ? String(v).replace(".", ",") : v))));
   gerarCsv(m, PREF_GUIA[t] + "detalhamento_" + carimbo() + ".csv");
 }
 
