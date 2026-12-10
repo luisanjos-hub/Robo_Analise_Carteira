@@ -192,6 +192,44 @@ button.mini2{padding:6px 12px;font-size:11.5px}
 .faixaNums input{margin:0;padding:4px 6px;font-size:11.5px}
 .cabGraf{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
 i.pt{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:6px;vertical-align:middle}
+
+.clic{cursor:pointer;transition:opacity .15s,filter .15s}
+.dim{opacity:.28}
+path.selV,g.selV rect{filter:drop-shadow(0 0 8px rgba(255,255,255,.55))}
+tr.clic:hover td{background:rgba(34,211,238,.12)!important}
+tr.selV td{background:rgba(34,211,238,.18)!important;box-shadow:inset 0 0 0 1px rgba(34,211,238,.6)}
+tr.selV td:first-child{border-left:3px solid var(--neon)}
+.legItem.clic{padding:2px 4px;border-radius:6px}.legItem.clic:hover{background:rgba(34,211,238,.1)}
+.legItem.selV{background:rgba(34,211,238,.15)}
+g.clic:hover rect[fill]:not([fill=transparent]){filter:brightness(1.15)}
+.selChips{display:flex;gap:8px;align-items:center;flex-wrap:wrap;width:100%;order:5}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;padding:3px 4px 3px 10px;border-radius:20px;border:1px solid var(--neon);background:rgba(34,211,238,.12);color:var(--txt)}
+.chip b{color:var(--neon)}
+.chip button{background:transparent;box-shadow:none;border:0;color:var(--txt2);padding:0 6px;font-size:12px}
+.chip button:hover{color:#fff;box-shadow:none}
+.roscaTot,.roscaSub{pointer-events:none}
+.dicaClique{font-size:11.5px;color:var(--txt2)}
+th.ordenavel{cursor:pointer;user-select:none;transition:background .15s}
+th.ordenavel:hover{background:#0f3263}
+th.ordenavel .seta{opacity:.45;font-size:10px;margin-left:3px}
+th.ordAtiva{background:#103a6e;color:#fff;box-shadow:inset 0 -2px 0 var(--neon)}
+th.ordAtiva .seta{opacity:1;color:var(--neon);text-shadow:0 0 6px var(--neon)}
+.ordInfo{margin-left:6px;padding:3px 4px 3px 10px;border:1px solid var(--neon);border-radius:20px;background:rgba(34,211,238,.1);color:var(--txt)}
+.ordInfo b{color:var(--neon)}
+.ordInfo button{background:transparent;box-shadow:none;border:0;color:var(--txt2);padding:0 6px;font-size:12px}
+.h2Fontes{flex-wrap:wrap}
+.fontes{display:inline-flex;gap:10px;margin-left:18px;flex-wrap:wrap;text-transform:none;letter-spacing:0}
+.btnFonte{display:inline-flex;align-items:center;gap:9px;padding:7px 12px;border-radius:10px;text-decoration:none;color:var(--txt);
+ border:1px solid var(--borda);background:rgba(34,211,238,.06);transition:.15s;font-weight:400}
+.btnFonte svg{width:18px;height:18px;flex:0 0 18px}
+.btnFonte svg.ext{width:13px;height:13px;flex:0 0 13px;opacity:.6}
+.btnFonte span{display:flex;flex-direction:column;line-height:1.15}
+.btnFonte b{font-size:12.5px;font-weight:700}
+.btnFonte small{font-size:10.5px;color:var(--txt2)}
+.btnFonte.bi{border-color:rgba(242,200,17,.55)}.btnFonte.bi>svg:first-child{color:#F2C811}
+.btnFonte.sp{border-color:rgba(167,139,250,.6)}.btnFonte.sp>svg:first-child{color:#c4b5fd}
+.btnFonte:hover{background:rgba(34,211,238,.14);box-shadow:0 0 16px rgba(34,211,238,.35);transform:translateY(-1px)}
+.btnFonte:focus-visible{outline:2px solid var(--neon);outline-offset:2px}
 ::-webkit-scrollbar{width:9px;height:9px}::-webkit-scrollbar-thumb{background:#12406b;border-radius:9px}
 </style>
 </head>
@@ -226,7 +264,11 @@ i.pt{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:6p
 <main>
 <div class="guia" id="guia_proc">
   <div class="cartao">
-    <h2>1 · Carregar bases</h2>
+    <h2 class="h2Fontes">1 · Carregar bases
+      <span class="fontes">
+        <a class="btnFonte bi" href="https://app.powerbi.com/groups/me/apps/f3bd07b6-35d8-466e-b179-140327cfa8ac/reports/bb138f0f-4f9b-4016-8a18-9b14cc6fcdef/e6a5c6642593d757ee76?ctid=7893571b-6c2c-4cef-b4da-7d4b266a0626&amp;experience=power-bi" target="_blank" rel="noopener" title="Abrir o relatório no Power BI para exportar a Carteira de Notas e a Carteira de Ordens (OMs)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 20V12M12 20V6M18 20V9"/></svg><span><b>Notas e Ordens (OMs)</b><small>Extrair do Power BI</small></span><svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a>
+        <a class="btnFonte sp" href="https://globalvale.sharepoint.com/:f:/r/sites/complexovgr/Shared%20Documents/General/PADRONIZA%C3%87%C3%83O%20-%20GG%20USINA/CONTROLE%20-%20BASES%20DE%20DADOS/pbi_fmds/bd_OMs_encerradas?d=w896cc27ef3864840a62f01ad0546c75f&amp;csf=1&amp;web=1&amp;e=QKb9qD" target="_blank" rel="noopener" title="Abrir a pasta do SharePoint com a base de Ordens Encerradas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><span><b>Ordens encerradas</b><small>Baixar do SharePoint</small></span><svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a>
+      </span></h2>
     <div class="grade3">
       <div class="zona" data-tipo="notas">
         <h3>Carteira de Notas</h3><small>Arraste ou selecione (.xlsx, .xlsm, .csv)</small>
@@ -255,7 +297,7 @@ i.pt{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:6p
     <h2>2 · Resultados</h2>
     <div class="barraAcoes" style="margin-bottom:16px">
       <button id="btnXlsx">Exportar Excel completo (.xlsx)</button>
-      <span style="font-size:12px;color:var(--txt2)">Abas Resumo, Notas e Ordens — com todas as colunas de resultado, como na planilha.</span>
+      <span style="font-size:12px;color:var(--txt2)">Abas Resumo, Notas e Ordens — com todas as colunas de resultado, cabeçalho formatado, filtros e painel congelado.</span>
     </div>
     <p class="nota" id="tempo"></p>
     <div class="abas">
@@ -271,7 +313,7 @@ i.pt{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:6p
         <label class="mini">Status<select id="fStatus_notas"><option value="">Todos</option><option>Correspondência forte</option><option>Correspondência provável</option><option>Sem correspondência</option></select></label>
         <label class="mini">Classificação da atividade<select id="fClasse_notas"><option value="">Todas</option><option>Atividade de manutenção</option><option>Possível não manutenção</option></select></label>
         <label class="mini" style="flex:1;min-width:260px">Busca livre<input type="text" id="fBusca_notas" placeholder="Ordem, nota, descrição, local…"></label>
-        <button class="sec" data-csv="notas">Exportar CSV (filtrado)</button>
+        <button class="sec" data-csv="notas">Exportar Excel (filtrado)</button>
       </div>
       <div class="tabWrap" id="tabela_notas"></div>
       <div class="pag" id="pag_notas"></div>
@@ -283,7 +325,7 @@ i.pt{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:6p
         <label class="mini">Status<select id="fStatus_oo"><option value="">Todos</option><option>Correspondência forte</option><option>Correspondência provável</option><option>Sem correspondência</option></select></label>
         <label class="mini">Classificação da atividade<select id="fClasse_oo"><option value="">Todas</option><option>Atividade de manutenção</option><option>Possível não manutenção</option></select></label>
         <label class="mini" style="flex:1;min-width:260px">Busca livre<input type="text" id="fBusca_oo" placeholder="Ordem, nota, descrição, local…"></label>
-        <button class="sec" data-csv="oo">Exportar CSV (filtrado)</button>
+        <button class="sec" data-csv="oo">Exportar Excel (filtrado)</button>
       </div>
       <div class="tabWrap" id="tabela_oo"></div>
       <div class="pag" id="pag_oo"></div>
@@ -295,7 +337,7 @@ i.pt{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:6p
         <label class="mini">Status<select id="fStatus_oe"><option value="">Todos</option><option>Correspondência forte</option><option>Correspondência provável</option><option>Sem correspondência</option><option value="__outros">Data inválida / dados insuficientes</option></select></label>
         <label class="mini">Classificação da atividade<select id="fClasse_oe"><option value="">Todas</option><option>Atividade de manutenção</option><option>Possível não manutenção</option></select></label>
         <label class="mini" style="flex:1;min-width:260px">Busca livre<input type="text" id="fBusca_oe" placeholder="Ordem, nota, descrição, local…"></label>
-        <button class="sec" data-csv="oe">Exportar CSV (filtrado)</button>
+        <button class="sec" data-csv="oe">Exportar Excel (filtrado)</button>
       </div>
       <div class="tabWrap" id="tabela_oe"></div>
       <div class="pag" id="pag_oe"></div>
@@ -1037,44 +1079,107 @@ function letraCol(n) {
   while (n > 0) { const r = (n - 1) % 26; s = String.fromCharCode(65 + r) + s; n = Math.floor((n - 1) / 26); }
   return s;
 }
-function sheetXml(matriz) {
-  let out = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetData>';
-  for (let r = 0; r < matriz.length; r++) {
-    out += '<row r="' + (r + 1) + '">';
-    const linha = matriz[r];
+function sheetXml(aba, idx) {
+  const m = aba.matriz || aba, cab = aba.cab ?? 0, tot = !!aba.totalUltima;
+  const nCols = m.reduce((s, l) => Math.max(s, l.length), 0);
+  // Formato por coluna: informado ou deduzido pelo cabeçalho
+  const fmt = (aba.fmt || []).slice();
+  (m[cab] || []).forEach((h, c) => {
+    if (fmt[c]) return;
+    const n = normalizar(h);
+    if (n.includes("CONFIANCA")) fmt[c] = "pct";
+    else if (n.includes("CUSTO")) fmt[c] = "moeda";
+  });
+  // Largura automática (amostra das primeiras linhas)
+  const larg = [];
+  for (let c = 0; c < nCols; c++) {
+    let mx = 8;
+    for (let r = 0; r < Math.min(m.length, 400); r++) {
+      const v = m[r][c]; if (v === null || v === undefined) continue;
+      mx = Math.max(mx, String(v).length * (r === cab ? 1.1 : 1));
+    }
+    larg.push(Math.min(60, Math.ceil(mx + 2)));
+  }
+  const ultLinha = m.length, ultCol = letraCol(Math.max(nCols - 1, 0));
+  let out = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">';
+  if (m.length > cab + 1) out += '<sheetViews><sheetView workbookViewId="0"' + (idx === 0 ? ' tabSelected="1"' : "") + '><pane ySplit="' + (cab + 1) + '" topLeftCell="A' + (cab + 2) + '" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews>';
+  out += "<cols>" + larg.map((w, c) => '<col min="' + (c + 1) + '" max="' + (c + 1) + '" width="' + w + '" customWidth="1"/>').join("") + "</cols><sheetData>";
+  for (let r = 0; r < m.length; r++) {
+    const linha = m[r], ehCab = r === cab && aba.semCab !== true, ehTot = tot && r === m.length - 1;
+    out += '<row r="' + (r + 1) + '"' + (ehCab ? ' ht="30" customHeight="1"' : "") + ">";
     for (let c = 0; c < linha.length; c++) {
-      const v = linha[c];
+      let v = linha[c];
       if (v === null || v === undefined || v === "") continue;
       const ref = letraCol(c) + (r + 1);
-      if (typeof v === "number" && isFinite(v)) out += '<c r="' + ref + '"><v>' + v + '</v></c>';
-      else out += '<c r="' + ref + '" t="inlineStr"><is><t xml:space="preserve">' + escXml(v) + '</t></is></c>';
+      let s = 0, num = null;
+      if (typeof v === "number" && isFinite(v)) num = v;
+      else if (!ehCab && typeof v === "string") {
+        if (/^-?\d+(\.\d+)?%$/.test(v)) { num = Number(v.slice(0, -1)) / 100; if (!fmt[c]) fmt[c] = "pct"; }
+        else if (/^\d{2}\/\d{2}\/\d{4}$/.test(v)) { const d = diaExcel(v); if (d) { num = d; s = 9; } }
+      }
+      if (ehCab) s = 1;
+      else if (num !== null && s !== 9) s = fmt[c] === "moeda" ? 2 : fmt[c] === "pct" ? 3 : fmt[c] === "int" ? 4 : 0;
+      if (ehTot) s = num === null ? 5 : (fmt[c] === "moeda" ? 6 : fmt[c] === "pct" ? 7 : 8);
+      if (num !== null) out += '<c r="' + ref + '"' + (s ? ' s="' + s + '"' : "") + "><v>" + num + "</v></c>";
+      else out += '<c r="' + ref + '"' + (s ? ' s="' + s + '"' : "") + ' t="inlineStr"><is><t xml:space="preserve">' + escXml(v) + "</t></is></c>";
     }
     out += "</row>";
   }
-  return out + "</sheetData></worksheet>";
+  out += "</sheetData>";
+  let filtro = null;
+  if (aba.semCab !== true && !aba.semFiltro && m.length > cab + 1) {
+    const fim = tot ? ultLinha - 1 : ultLinha;
+    filtro = "A" + (cab + 1) + ":" + ultCol + fim;
+    out += '<autoFilter ref="' + filtro + '"/>';
+  }
+  return { xml: out + "</worksheet>", filtro };
 }
 async function gerarXlsx(abas, nomeArquivo) {
   const zip = new JSZip();
+  const ct = "application/vnd.openxmlformats-officedocument.spreadsheetml.";
   zip.file("[Content_Types].xml",
     '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">' +
-    '<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>' +
-    '<Default Extension="xml" ContentType="application/xml"/>' +
-    '<Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>' +
-    abas.map((a, i) => '<Override PartName="/xl/worksheets/sheet' + (i + 1) + '.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>').join("") +
-    "</Types>");
+    '<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/>' +
+    '<Override PartName="/xl/workbook.xml" ContentType="' + ct + 'sheet.main+xml"/>' +
+    '<Override PartName="/xl/styles.xml" ContentType="' + ct + 'styles+xml"/>' +
+    abas.map((a, i) => '<Override PartName="/xl/worksheets/sheet' + (i + 1) + '.xml" ContentType="' + ct + 'worksheet+xml"/>').join("") + "</Types>");
   zip.folder("_rels").file(".rels",
     '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>');
+  const ws = zip.folder("xl").folder("worksheets");
+  const nomes = abas.map(a => String(a.nome).replace(/[\\\/\?\*\[\]:]/g, "-").slice(0, 31));
+  const defs = [];
+  abas.forEach((a, i) => {
+    const r = sheetXml(a, i);
+    ws.file("sheet" + (i + 1) + ".xml", r.xml);
+    if (r.filtro) {
+      const [ini, fim] = r.filtro.split(":"), abs = x => x.replace(/^([A-Z]+)(\d+)$/, "$$$1$$$2");
+      defs.push('<definedName name="_xlnm._FilterDatabase" localSheetId="' + i + '" hidden="1">\'' + escXml(nomes[i].replace(/'/g, "''")) + "'!" + abs(ini) + ":" + abs(fim) + "</definedName>");
+    }
+  });
   zip.folder("xl").file("workbook.xml",
     '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets>' +
-    abas.map((a, i) => '<sheet name="' + escXml(a.nome) + '" sheetId="' + (i + 1) + '" r:id="rId' + (i + 1) + '"/>').join("") +
-    "</sheets></workbook>");
+    nomes.map((n, i) => '<sheet name="' + escXml(n) + '" sheetId="' + (i + 1) + '" r:id="rId' + (i + 1) + '"/>').join("") + "</sheets>" +
+    (defs.length ? "<definedNames>" + defs.join("") + "</definedNames>" : "") + "</workbook>");
   zip.folder("xl").folder("_rels").file("workbook.xml.rels",
     '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' +
     abas.map((a, i) => '<Relationship Id="rId' + (i + 1) + '" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet' + (i + 1) + '.xml"/>').join("") +
-    "</Relationships>");
-  const ws = zip.folder("xl").folder("worksheets");
-  abas.forEach((a, i) => ws.file("sheet" + (i + 1) + ".xml", sheetXml(a.matriz)));
-  const blob = await zip.generateAsync({ type: "blob", compression: "DEFLATE" });
+    '<Relationship Id="rIdS" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>');
+  const f = (b, cor) => '<font>' + (b ? "<b/>" : "") + '<sz val="10"/>' + (cor ? '<color rgb="' + cor + '"/>' : "") + '<name val="Calibri"/></font>';
+  const xf = (num, font, fill, extra) => '<xf numFmtId="' + num + '" fontId="' + font + '" fillId="' + fill + '" borderId="' + (fill ? 1 : 0) + '" xfId="0"' +
+    (num ? ' applyNumberFormat="1"' : "") + (font ? ' applyFont="1"' : "") + (fill ? ' applyFill="1" applyBorder="1"' : "") + (extra ? ' applyAlignment="1">' + extra + "</xf>" : "/>");
+  zip.folder("xl").file("styles.xml",
+    '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">' +
+    '<numFmts count="2"><numFmt numFmtId="164" formatCode="&quot;R$&quot; #,##0.00"/><numFmt numFmtId="165" formatCode="0.0%"/></numFmts>' +
+    '<fonts count="3">' + f(false) + f(true, "FFFFFFFF") + f(true) + "</fonts>" +
+    '<fills count="4"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill>' +
+    '<fill><patternFill patternType="solid"><fgColor rgb="FF0B3A5B"/><bgColor indexed="64"/></patternFill></fill>' +
+    '<fill><patternFill patternType="solid"><fgColor rgb="FFDDEBF7"/><bgColor indexed="64"/></patternFill></fill></fills>' +
+    '<borders count="2"><border><left/><right/><top/><bottom/><diagonal/></border><border><left/><right/><top style="thin"><color rgb="FF0B3A5B"/></top><bottom style="thin"><color rgb="FF0B3A5B"/></bottom><diagonal/></border></borders>' +
+    '<cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs>' +
+    '<cellXfs count="10">' + xf(0, 0, 0) + xf(0, 1, 2, '<alignment vertical="center" wrapText="1"/>') + xf(164, 0, 0) + xf(165, 0, 0) + xf(3, 0, 0) +
+    xf(0, 2, 3) + xf(164, 2, 3) + xf(165, 2, 3) + xf(3, 2, 3) + xf(14, 0, 0) + "</cellXfs>" +
+    '<cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>');
+  const blob = await zip.generateAsync({ type: "blob", compression: "DEFLATE", compressionOptions: { level: 6 } });
   baixar(blob, nomeArquivo);
 }
 function gerarCsv(matriz, nomeArquivo) {
@@ -1304,9 +1409,12 @@ function montarAnalise() {
     if (!mapa.has(ga)) mapa.set(ga, [0, 0, 0]);
     mapa.get(ga)[cols.indexOf(l.status)]++;
   }
-  const tot = [0, 0, 0];
-  let html = "<table class='tab'><thead><tr><th>" + (S.notas.cabecalho[0] || "Grupo") + "</th>" + cols.map(c => "<th>" + c + "</th>").join("") + "<th>Total</th></tr></thead><tbody>";
-  for (const [ga, v] of Array.from(mapa.entries()).sort((a, b) => a[0].localeCompare(b[0], "pt-BR"))) {
+  const tot = [0, 0, 0], o = S.ordAnalise;
+  const cabs = [S.notas.cabecalho[0] || "Grupo"].concat(cols, ["Total"]);
+  let linhasA = Array.from(mapa.entries()).sort((a, b) => a[0].localeCompare(b[0], "pt-BR"));
+  linhasA = ordenarLista(linhasA, x => o && o.col === 0 ? x[0] : (o && o.col === 4 ? x[1][0] + x[1][1] + x[1][2] : (o ? x[1][o.col - 1] : null)), o);
+  let html = "<table class='tab'><thead><tr>" + cabs.map((c, i) => thOrd(c, i, o, "data-ok='analise'")).join("") + "</tr></thead><tbody>";
+  for (const [ga, v] of linhasA) {
     v.forEach((x, i) => tot[i] += x);
     html += "<tr><td>" + esc(ga) + "</td>" + v.map(x => "<td class='num'>" + x + "</td>").join("") + "<td class='num'><b>" + (v[0] + v[1] + v[2]) + "</b></td></tr>";
   }
@@ -1316,6 +1424,59 @@ function montarAnalise() {
 
 const pct = v => v === null || v === undefined || v === "" ? "" : (v * 100).toFixed(1) + "%";
 const clsStatus = s => s === "Correspondência forte" ? "forte" : s === "Correspondência provável" ? "provavel" : "sem";
+/* ---------- Ordenação genérica (todas as tabelas) ---------- */
+function chaveOrd(v) {
+  if (v === null || v === undefined || v === "") return null;
+  if (typeof v === "number") return isFinite(v) ? v : null;
+  const s = String(v).trim();
+  if (s === "") return null;
+  if (/^-?\d+(\.\d+)?%$/.test(s)) return Number(s.slice(0, -1));
+  const m = /^(\d{2})\/(\d{2})\/(\d{4})$/.exec(s);
+  if (m) return Date.UTC(+m[3], +m[2] - 1, +m[1]);
+  if (/^-?\d+(\.\d+)?$/.test(s)) return Number(s);
+  const rs = /^R\$\s?(-?[\d.]+,\d+)$/.exec(s);
+  if (rs) return Number(rs[1].replace(/\./g, "").replace(",", "."));
+  return s;
+}
+function ordenarLista(lista, chave, o) {
+  if (!o) return lista;
+  const aux = lista.map((x, i) => ({ x, i, k: chaveOrd(chave(x)) }));
+  aux.sort((a, b) => {
+    const p = a.k, q = b.k;
+    if (p === null && q === null) return a.i - b.i;
+    if (p === null) return 1;          // vazios sempre no fim
+    if (q === null) return -1;
+    let c;
+    if (typeof p === "number" && typeof q === "number") c = p - q;
+    else if (typeof p === "number") c = -1;
+    else if (typeof q === "number") c = 1;
+    else c = p.localeCompare(q, "pt-BR", { numeric: true, sensitivity: "base" });
+    return c * o.dir || a.i - b.i;
+  });
+  return aux.map(a => a.x);
+}
+/* 1º clique: números maior→menor / textos A→Z · 2º clique: inverte · 3º clique: ordem original */
+function proximaOrdem(o, col, ehTexto) {
+  const primeiro = ehTexto ? 1 : -1;
+  if (!o || o.col !== col) return { col, dir: primeiro, txt: ehTexto };
+  if (o.dir === primeiro) return { col, dir: -primeiro, txt: ehTexto };
+  return null;
+}
+function colunaEhTexto(lista, chave) {
+  for (const x of lista) { const k = chaveOrd(chave(x)); if (k !== null) return typeof k === "string"; }
+  return false;
+}
+function descOrdem(o) { return o.txt ? (o.dir === 1 ? "A → Z" : "Z → A") : (o.dir === -1 ? "maior → menor" : "menor → maior"); }
+function thOrd(rotulo, i, o, extra) {
+  const ativa = o && o.col === i;
+  const seta = ativa ? (o.dir === -1 ? "▼" : "▲") : "⇅";
+  const dica = ativa ? "Ordenado: " + descOrdem(o) + " — clique para alternar" : "Clique para ordenar";
+  return "<th class='ordenavel" + (ativa ? " ordAtiva" : "") + "' " + extra + " data-oc='" + i + "' title='" + dica + "'>" + rotulo + " <span class='seta'>" + seta + "</span></th>";
+}
+function htmlOrdInfo(cab, o, attr) {
+  return o ? " &nbsp; <span class='ordInfo'>Ordenado por <b>" + cab + "</b> (" + descOrdem(o) + ") <button " + attr + " title='Remover ordenação'>✕</button></span>" : "";
+}
+
 function linhasDe(tipo) {
   if (tipo === "notas") return S.resultado.linhas;
   const R = tipo === "oo" ? S.oo : S.oe;
@@ -1388,20 +1549,25 @@ function filtrar(tipo) {
     return true;
   });
 }
+function filtradoOrdenado(tipo) {
+  const d = DEF[tipo], o = (S.ord || {})[tipo];
+  return ordenarLista(filtrar(tipo), l => o ? d.cel(l)[o.col] : null, o);
+}
 function desenharTabela(tipo) {
-  const dados = filtrar(tipo), d = DEF[tipo];
+  const dados = filtradoOrdenado(tipo), d = DEF[tipo], o = (S.ord || {})[tipo];
   const total = dados.length, paginas = Math.max(1, Math.ceil(total / S.porPagina));
   if (S.pag[tipo] > paginas) S.pag[tipo] = paginas;
   const ini = (S.pag[tipo] - 1) * S.porPagina;
-  let html = "<table class='tab'><thead><tr>" + d.cab.map(h => "<th>" + h + "</th>").join("") + "</tr></thead><tbody>";
+  let html = "<table class='tab'><thead><tr>" + d.cab.map((h, i) => thOrd(h, i, o, "data-ok='res' data-ot='" + tipo + "'")).join("") + "</tr></thead><tbody>";
   for (const l of dados.slice(ini, ini + S.porPagina))
     html += "<tr>" + d.cel(l).map((v, i) => i === d.iStatus ? "<td><span class='tag " + clsStatus(v) + "'>" + v + "</span></td>"
       : "<td" + (typeof v === "number" || /%$/.test(v) ? " class='num'" : (d.largas && d.largas.includes(i) ? " class='larga'" : "")) + ">" + (i === d.iCusto && typeof v === "number" ? "R$ " + v.toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : esc(v)) + "</td>").join("") + "</tr>";
   $("#tabela_" + tipo).innerHTML = html + "</tbody></table>";
   const pg = $("#pag_" + tipo);
-  pg.innerHTML = total === 0 ? "Nenhum registro" : "Exibindo " + (ini + 1) + "–" + Math.min(ini + S.porPagina, total) + " de " + total.toLocaleString("pt-BR") +
-    " &nbsp; <button data-p='-1'>◀</button> Página " + S.pag[tipo] + " / " + paginas + " <button data-p='1'>▶</button>";
-  pg.querySelectorAll("button").forEach(b => b.onclick = () => { const nv = S.pag[tipo] + Number(b.dataset.p); if (nv >= 1 && nv <= paginas) { S.pag[tipo] = nv; desenharTabela(tipo); } });
+  pg.innerHTML = (total === 0 ? "Nenhum registro" : "Exibindo " + (ini + 1) + "–" + Math.min(ini + S.porPagina, total) + " de " + total.toLocaleString("pt-BR") +
+    " &nbsp; <button data-p='-1'>◀</button> Página " + S.pag[tipo] + " / " + paginas + " <button data-p='1'>▶</button>") + htmlOrdInfo(o ? d.cab[o.col] : "", o, "data-ordlimpa='1'");
+  pg.querySelectorAll("button[data-p]").forEach(b => b.onclick = () => { const nv = S.pag[tipo] + Number(b.dataset.p); if (nv >= 1 && nv <= paginas) { S.pag[tipo] = nv; desenharTabela(tipo); } });
+  const bl = pg.querySelector("[data-ordlimpa]"); if (bl) bl.onclick = () => { S.ord[tipo] = null; S.pag[tipo] = 1; desenharTabela(tipo); };
 }
 function esc(s) { return String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;"); }
 
@@ -1433,9 +1599,11 @@ async function exportarXlsx() {
   await gerarXlsx([{ nome: "Resumo", matriz: resumo }, { nome: "Notas", matriz: abaN }, { nome: "Ordens", matriz: abaO }], "Radar_Carteira_" + carimbo() + ".xlsx");
 }
 function exportarCsv(tipo) {
-  const d = DEF[tipo];
-  const m = [d.cab].concat(filtrar(tipo).map(l => d.cel(l).map(v => typeof v === "string" ? v.replace(/^(\d+)\.(\d)%$/, "$1,$2%") : (typeof v === "number" ? String(v).replace(".", ",") : v))));
-  gerarCsv(m, { notas: "Notas_sem_planejamento_x_Ordens_", oo: "Ordens_duplicidade_", oe: "Ordens_x_Encerradas_" }[tipo] + carimbo() + ".csv");
+  const d = DEF[tipo], fmt = [];
+  if (d.iCusto !== undefined) fmt[d.iCusto] = "moeda";
+  const m = [d.cab].concat(filtradoOrdenado(tipo).map(l => d.cel(l)));
+  const nome = { notas: "Notas x Ordens", oo: "Ordens x Ordens", oe: "Ordens x Encerradas" }[tipo];
+  gerarXlsx([{ nome, matriz: m, fmt }], { notas: "Notas_sem_planejamento_x_Ordens_", oo: "Ordens_duplicidade_", oe: "Ordens_x_Encerradas_" }[tipo] + carimbo() + ".xlsx");
 }
 function carimbo() {
   const d = new Date(), p = x => String(x).padStart(2, "0");
@@ -1474,6 +1642,20 @@ document.addEventListener("change", e => {
   if (m) { const [t, c] = m.split("|"); S[t].mapa[c] = parseInt(e.target.value, 10); render(t); }
   const a = e.target.dataset.aba;
   if (a) { S[a].aba = e.target.value; aplicarAba(a); }
+});
+document.addEventListener("click", ev => {
+  const th = ev.target.closest("th[data-ok]");
+  if (!th || !S.resultado) return;
+  const col = +th.dataset.oc;
+  if (th.dataset.ok === "res") {
+    const t = th.dataset.ot, d = DEF[t];
+    S.ord = S.ord || {};
+    S.ord[t] = proximaOrdem(S.ord[t], col, colunaEhTexto(filtrar(t), l => d.cel(l)[col]));
+    S.pag[t] = 1; desenharTabela(t);
+  } else if (th.dataset.ok === "analise") {
+    S.ordAnalise = proximaOrdem(S.ordAnalise, col, col === 0);
+    montarAnalise();
+  }
 });
 window.addEventListener("DOMContentLoaded", () => {
   [["#arqNotas", "notas"], ["#arqOrdens", "ordens"], ["#arqEncerradas", "encerradas"]].forEach(([id, t]) =>
@@ -1604,7 +1786,7 @@ function montarLinhasGuia(t) {
 function prepararGuia(t) {
   const linhas = montarLinhasGuia(t);
   if (!linhas) return null;
-  const est = { linhas, f: {}, lim: {}, pag: 1 };
+  const est = { linhas, f: {}, lim: {}, pag: 1, sel: { status: null, plan: null, ga: null } };
   for (const F of FILTROS[t]) {
     if (F.tipo === "sel") {
       const vals = new Set(linhas.map(r => r[F.id] === "" ? "(vazio)" : r[F.id]));
@@ -1612,7 +1794,9 @@ function prepararGuia(t) {
       est.f[F.id] = "";
     } else {
       const nums = linhas.map(r => r[F.id]).filter(v => v !== null && v !== undefined);
-      let mn = nums.length ? Math.min(...nums) : 0, mx = nums.length ? Math.max(...nums) : 0;
+      let mn = Infinity, mx = -Infinity;
+      for (const v of nums) { if (v < mn) mn = v; if (v > mx) mx = v; }
+      if (!nums.length) { mn = 0; mx = 0; }
       if (F.pct) { mn = Math.floor(mn * 10) / 10; mx = Math.ceil(mx * 10) / 10; }
       else { mn = Math.floor(mn); mx = Math.ceil(mx); }
       est.lim[F.id] = { mn, mx, vazio: !nums.length };
@@ -1622,9 +1806,13 @@ function prepararGuia(t) {
   return est;
 }
 
-function aplicarFiltros(t) {
-  const est = G[t];
+/* ignorar = dimensão da seleção cruzada que NÃO deve filtrar a visão de origem (realce ao estilo Power BI) */
+function aplicarFiltros(t, ignorar) {
+  const est = G[t], sel = est.sel || {};
   return est.linhas.filter(r => {
+    if (sel.status && ignorar !== "status" && statusGrupo(r.status) !== sel.status) return false;
+    if (sel.plan && ignorar !== "plan" && (r.plan || "(vazio)") !== sel.plan) return false;
+    if (sel.ga && ignorar !== "ga" && (r.ga || "(vazio)") !== sel.ga) return false;
     for (const F of FILTROS[t]) {
       const v = est.f[F.id];
       if (F.tipo === "sel") {
@@ -1634,8 +1822,7 @@ function aplicarFiltros(t) {
         if (rv !== v) return false;
       } else {
         const L = est.lim[F.id];
-        const ativo = v.de > L.mn || v.ate < L.mx;
-        if (!ativo) continue;
+        if (!(v.de > L.mn || v.ate < L.mx)) continue;
         const x = r[F.id];
         if (x === null || x === undefined) return false;
         if (x < v.de - 1e-9 || x > v.ate + 1e-9) return false;
@@ -1661,55 +1848,60 @@ function resumoGuia(linhas) {
 }
 
 /* ---------- Gráfico de rosca ---------- */
-function svgRosca(mapa, total, unidade) {
+function svgRosca(mapa, total, unidade, sel) {
   const ordem = [ST_F, ST_P, ST_S, ST_X].filter(k => mapa.get(k));
   if (!total) return "<div class='vazio'>Nenhum registro com os filtros aplicados.</div>";
   const R = 110, r = 68, cx = 130, cy = 130;
   let ang = -Math.PI / 2, arcos = "", rotulos = "";
+  const cls = k => "clic" + (sel ? (sel === k ? " selV" : " dim") : "");
   for (const k of ordem) {
     const v = mapa.get(k), frac = v / total, a2 = ang + frac * 2 * Math.PI, grande = frac > 0.5 ? 1 : 0;
     const p = (rad, a) => [cx + rad * Math.cos(a), cy + rad * Math.sin(a)].map(n => n.toFixed(2)).join(",");
     const d = frac >= 0.9999
       ? `M${cx},${cy - R} A${R},${R} 0 1 1 ${cx - 0.01},${cy - R} L${cx - 0.01},${cy - r} A${r},${r} 0 1 0 ${cx},${cy - r} Z`
       : `M${p(R, ang)} A${R},${R} 0 ${grande} 1 ${p(R, a2)} L${p(r, a2)} A${r},${r} 0 ${grande} 0 ${p(r, ang)} Z`;
-    arcos += `<path d="${d}" fill="${CORES_STATUS[k]}" stroke="#04122a" stroke-width="2"><title>${k}: ${fmtN(v)} (${fmtP(frac)})</title></path>`;
+    arcos += `<path d="${d}" fill="${CORES_STATUS[k]}" stroke="#04122a" stroke-width="2" data-x="status" data-v="${escA(k)}" class="${cls(k)}"><title>${k}: ${fmtN(v)} (${fmtP(frac)}) — clique para filtrar</title></path>`;
     if (frac >= 0.04) {
       const am = frac >= 0.9999 ? -Math.PI / 2 : (ang + a2) / 2, rm = (R + r) / 2;
-      rotulos += `<text x="${(cx + rm * Math.cos(am)).toFixed(1)}" y="${(cy + rm * Math.sin(am) + 4).toFixed(1)}" text-anchor="middle" class="rotRosca" style="fill:${TXT_SOBRE[k]}">${fmtP(frac)}</text>`;
+      rotulos += `<text x="${(cx + rm * Math.cos(am)).toFixed(1)}" y="${(cy + rm * Math.sin(am) + 4).toFixed(1)}" text-anchor="middle" class="rotRosca${sel && sel !== k ? " dim" : ""}" style="fill:${TXT_SOBRE[k]};pointer-events:none">${fmtP(frac)}</text>`;
     }
     ang = a2;
   }
-  const legenda = ordem.map(k => `<div class="legItem"><i style="background:${CORES_STATUS[k]}"></i><span>${k}</span><b>${fmtN(mapa.get(k))}</b><em>${fmtP(mapa.get(k) / total)}</em></div>`).join("");
+  const legenda = ordem.map(k => `<div class="legItem ${cls(k)}" data-x="status" data-v="${escA(k)}"><i style="background:${CORES_STATUS[k]}"></i><span>${k}</span><b>${fmtN(mapa.get(k))}</b><em>${fmtP(mapa.get(k) / total)}</em></div>`).join("");
   return `<div class="roscaWrap"><svg viewBox="0 0 260 260" class="roscaSvg"><circle cx="${cx}" cy="${cy}" r="${R + 8}" fill="none" stroke="rgba(34,211,238,.18)" stroke-width="1"/>${arcos}${rotulos}
     <text x="${cx}" y="${cy - 4}" text-anchor="middle" class="roscaTot">${fmtN(total)}</text><text x="${cx}" y="${cy + 18}" text-anchor="middle" class="roscaSub">${unidade}</text></svg>
     <div class="legenda">${legenda}</div></div>`;
 }
 
 /* ---------- Tabela por planejador ---------- */
-function htmlTabelaPlan(tab) {
-  if (!tab.length) return "<div class='vazio'>Nenhuma correspondência forte ou provável com os filtros aplicados.</div>";
+function htmlTabelaPlan(tab, sel) {
+  if (!tab.length) return "<div class='vazio'>Nenhuma correspondência forte ou provável com os filtros/seleções aplicados.</div>";
   const tf = tab.reduce((s, x) => s + x.f, 0), tp = tab.reduce((s, x) => s + x.p, 0), max = tab[0].t;
-  let h = `<table class='tab tabPlan'><thead><tr><th>Planejador</th><th><i class="pt" style="background:${COR_F}"></i>Corresp. forte</th><th><i class="pt" style="background:${COR_P}"></i>Corresp. provável</th><th>Total geral</th></tr></thead><tbody>`;
+  const oP = arguments[2];
+  const cabP = ["Planejador", `<i class="pt" style="background:${COR_F}"></i>Corresp. forte`, `<i class="pt" style="background:${COR_P}"></i>Corresp. provável`, "Total geral"];
+  let h = "<table class='tab tabPlan'><thead><tr>" + cabP.map((c, i) => thOrd(c, i, oP, "data-og='plan'")).join("") + "</tr></thead><tbody>";
   for (const x of tab)
-    h += `<tr><td>${escA(x.nome)}</td><td class='num'>${fmtN(x.f)}</td><td class='num'>${fmtN(x.p)}</td><td class='num'><div class='barraTot'><span style='width:${(x.t / max * 100).toFixed(1)}%'></span><b>${fmtN(x.t)}</b></div></td></tr>`;
+    h += `<tr class="clic${sel ? (sel === x.nome ? " selV" : " dim") : ""}" data-x="plan" data-v="${escA(x.nome)}"><td>${escA(x.nome)}</td><td class='num'>${fmtN(x.f)}</td><td class='num'>${fmtN(x.p)}</td><td class='num'><div class='barraTot'><span style='width:${(x.t / max * 100).toFixed(1)}%'></span><b>${fmtN(x.t)}</b></div></td></tr>`;
   return h + `<tr class='total'><td>Total geral</td><td class='num'>${fmtN(tf)}</td><td class='num'>${fmtN(tp)}</td><td class='num'>${fmtN(tf + tp)}</td></tr></tbody></table>`;
 }
 
 /* ---------- Colunas 100% empilhadas ---------- */
-function svgColunas100(tab) {
-  if (!tab.length) return "<div class='vazio'>Sem dados para o gráfico com os filtros aplicados.</div>";
+function svgColunas100(tab, sel) {
+  if (!tab.length) return "<div class='vazio'>Sem dados para o gráfico com os filtros/seleções aplicados.</div>";
   const n = tab.length, larg = 46, esp = 14, mE = 46, mT = 16, alt = 300, mB = 150;
   const W = Math.max(mE + n * (larg + esp) + 20, 700), H = mT + alt + mB;
   let g = "";
   for (let k = 0; k <= 4; k++) { const y = mT + alt - (alt * k / 4); g += `<line x1="${mE}" x2="${W - 10}" y1="${y}" y2="${y}" class="grade"/><text x="${mE - 8}" y="${y + 4}" text-anchor="end" class="eixo">${k * 25}%</text>`; }
   tab.forEach((x, i) => {
     const x0 = mE + 10 + i * (larg + esp), hf = x.t ? alt * x.f / x.t : 0, hp = alt - hf, yp = mT, yf = mT + hp;
-    if (hp > 0) g += `<rect x="${x0}" y="${yp}" width="${larg}" height="${hp.toFixed(1)}" rx="3" fill="${COR_P}"><title>${escA(x.nome)} — provável: ${fmtN(x.p)} (${fmtP(x.p / x.t)})</title></rect>`;
-    if (hf > 0) g += `<rect x="${x0}" y="${yf.toFixed(1)}" width="${larg}" height="${hf.toFixed(1)}" rx="3" fill="${COR_F}"><title>${escA(x.nome)} — forte: ${fmtN(x.f)} (${fmtP(x.f / x.t)})</title></rect>`;
-    if (hp >= 18) g += `<text x="${x0 + larg / 2}" y="${yp + hp / 2 + 4}" text-anchor="middle" class="rotCol" style="fill:${TXT_SOBRE[ST_P]}">${Math.round(x.p / x.t * 100)}%</text>`;
-    if (hf >= 18) g += `<text x="${x0 + larg / 2}" y="${yf + hf / 2 + 4}" text-anchor="middle" class="rotCol" style="fill:${TXT_SOBRE[ST_F]}">${Math.round(x.f / x.t * 100)}%</text>`;
+    let b = `<rect x="${x0 - 4}" y="${mT}" width="${larg + 8}" height="${alt + 120}" fill="transparent"/>`;
+    if (hp > 0) b += `<rect x="${x0}" y="${yp}" width="${larg}" height="${hp.toFixed(1)}" rx="3" fill="${COR_P}"><title>${escA(x.nome)} — provável: ${fmtN(x.p)} (${fmtP(x.p / x.t)})</title></rect>`;
+    if (hf > 0) b += `<rect x="${x0}" y="${yf.toFixed(1)}" width="${larg}" height="${hf.toFixed(1)}" rx="3" fill="${COR_F}"><title>${escA(x.nome)} — forte: ${fmtN(x.f)} (${fmtP(x.f / x.t)})</title></rect>`;
+    if (hp >= 18) b += `<text x="${x0 + larg / 2}" y="${yp + hp / 2 + 4}" text-anchor="middle" class="rotCol" style="fill:${TXT_SOBRE[ST_P]}">${Math.round(x.p / x.t * 100)}%</text>`;
+    if (hf >= 18) b += `<text x="${x0 + larg / 2}" y="${yf + hf / 2 + 4}" text-anchor="middle" class="rotCol" style="fill:${TXT_SOBRE[ST_F]}">${Math.round(x.f / x.t * 100)}%</text>`;
     const nome = x.nome.length > 24 ? x.nome.slice(0, 23) + "…" : x.nome;
-    g += `<text transform="translate(${x0 + larg / 2 + 4},${mT + alt + 10}) rotate(-50)" text-anchor="end" class="eixo"><title>${escA(x.nome)} (${fmtN(x.t)})</title>${escA(nome)}</text>`;
+    b += `<text transform="translate(${x0 + larg / 2 + 4},${mT + alt + 10}) rotate(-50)" text-anchor="end" class="eixo"><title>${escA(x.nome)} (${fmtN(x.t)})</title>${escA(nome)}</text>`;
+    g += `<g class="clic${sel ? (sel === x.nome ? " selV" : " dim") : ""}" data-x="plan" data-v="${escA(x.nome)}">${b}</g>`;
   });
   return `<div class="legenda horiz"><div class="legItem"><i style="background:${COR_F}"></i><span>Correspondência forte</span></div><div class="legItem"><i style="background:${COR_P}"></i><span>Correspondência provável</span></div></div>
     <div class="colWrap"><svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" class="colSvg">${g}</svg></div>`;
@@ -1726,20 +1918,21 @@ function custoPorGA(linhas) {
   }
   return Array.from(m.entries()).map(([ga, v]) => ({ ga, custo: v.custo, qtd: v.qtd })).sort((a, b) => b.custo - a.custo || a.ga.localeCompare(b.ga, "pt-BR"));
 }
-function htmlCustoGA(tab) {
-  if (!tab.length) return "<div class='vazio'>Nenhum registro com os filtros aplicados.</div>";
+function htmlCustoGA(tab, sel) {
+  if (!tab.length) return "<div class='vazio'>Nenhum registro com os filtros/seleções aplicados.</div>";
   const tot = tab.reduce((s, x) => s + x.custo, 0), tq = tab.reduce((s, x) => s + x.qtd, 0);
-  let h = "<table class='tab tabPlan'><thead><tr><th>Gerência (GA)</th><th>Ordens</th><th>Custo planejado materiais</th></tr></thead><tbody>";
-  for (const x of tab) h += `<tr><td>${escA(x.ga)}</td><td class='num'>${fmtN(x.qtd)}</td><td class='num'>${fmtRS(x.custo)}</td></tr>`;
+  const oG = arguments[2];
+  let h = "<table class='tab tabPlan'><thead><tr>" + ["Gerência (GA)", "Ordens", "Custo planejado materiais"].map((c, i) => thOrd(c, i, oG, "data-og='ga'")).join("") + "</tr></thead><tbody>";
+  for (const x of tab) h += `<tr class="clic${sel ? (sel === x.ga ? " selV" : " dim") : ""}" data-x="ga" data-v="${escA(x.ga)}"><td>${escA(x.ga)}</td><td class='num'>${fmtN(x.qtd)}</td><td class='num'>${fmtRS(x.custo)}</td></tr>`;
   return h + `<tr class='total'><td>Total geral</td><td class='num'>${fmtN(tq)}</td><td class='num'>${fmtRS(tot)}</td></tr></tbody></table>`;
 }
 function exportarGAGuia(t) {
   const tab = G[t].custoGA || [];
-  const m = [["Filtros aplicados", descFiltros(t)], [], ["Gerência (GA)", "Ordens", "Custo planejado materiais"]];
+  const m = [["Gerência (GA)", "Ordens", "Custo planejado materiais"]];
   let tot = 0, tq = 0;
-  for (const x of tab) { m.push([x.ga, x.qtd, x.custo.toFixed(2).replace(".", ",")]); tot += x.custo; tq += x.qtd; }
-  m.push(["Total geral", tq, tot.toFixed(2).replace(".", ",")]);
-  gerarCsv(m, PREF_GUIA[t] + "custo_por_GA_" + carimbo() + ".csv");
+  for (const x of tab) { m.push([x.ga, x.qtd, Math.round(x.custo * 100) / 100]); tot += x.custo; tq += x.qtd; }
+  m.push(["Total geral", tq, Math.round(tot * 100) / 100]);
+  gerarXlsx([{ nome: "Custo por GA", matriz: m, fmt: [null, "int", "moeda"], totalUltima: true }, abaFiltros(t)], PREF_GUIA[t] + "custo_por_GA_" + carimbo() + ".xlsx");
 }
 
 /* ---------- Painel de filtros ---------- */
@@ -1756,7 +1949,7 @@ function passoFaixa(F, L) {
 }
 function htmlFiltros(t) {
   const est = G[t];
-  let h = `<div class="painelFiltros"><div class="pfTopo"><span class="pfTit">Filtros</span><span class="pfCont" id="pfCont_${t}"></span><button class="sec mini2" data-limpar="${t}">Limpar filtros</button></div><div class="pfGrade">`;
+  let h = `<div class="painelFiltros"><div class="pfTopo"><span class="pfTit">Filtros</span><span class="pfCont" id="pfCont_${t}"></span><span class="selChips" id="selChips_${t}"></span><button class="sec mini2" data-limpar="${t}">Limpar filtros</button></div><div class="pfGrade">`;
   for (const F of FILTROS[t]) {
     if (F.tipo === "sel") {
       const ops = est.lim[F.id];
@@ -1818,6 +2011,26 @@ function ligarFiltros(t) {
     nAte.onchange = () => aplicar(nDe.value, nAte.value, "ate");
     atualizarFaixaVisual(box, F, L, G[t].f[id]);
   });
+  alvo.onclick = ev => {
+    const th = ev.target.closest("th[data-og]");
+    if (th && alvo.contains(th)) {
+      const col = +th.dataset.oc, qual = th.dataset.og;
+      if (qual === "det") {
+        const d = DEF[t];
+        G[t].ord = proximaOrdem(G[t].ord, col, colunaEhTexto(G[t].filtradas, r => d.cel(r.l)[col]));
+        G[t].pag = 1; desenharDetGuia(t);
+      } else if (qual === "plan") { G[t].ordPlan = proximaOrdem(G[t].ordPlan, col, col === 0); renderGuia(t); }
+      else if (qual === "ga") { G[t].ordGA = proximaOrdem(G[t].ordGA, col, col === 0); renderGuia(t); }
+      return;
+    }
+    const xs = ev.target.closest("[data-xsel]"), xl = ev.target.closest("[data-xlimpa]");
+    if (xs) { G[t].sel[xs.dataset.xsel] = null; G[t].pag = 1; renderGuia(t); return; }
+    if (xl) { G[t].sel = { status: null, plan: null, ga: null }; G[t].pag = 1; renderGuia(t); return; }
+    const el = ev.target.closest("[data-x]");
+    if (!el || !alvo.contains(el)) return;
+    const x = el.dataset.x, v = el.dataset.v;
+    G[t].sel[x] = G[t].sel[x] === v ? null : v; G[t].pag = 1; renderGuia(t);
+  };
   alvo.querySelector(`[data-limpar="${t}"]`).onclick = () => { G[t] = prepararGuia(t); estruturaGuia(t); };
   alvo.querySelector(`[data-exp-plan="${t}"]`).onclick = () => exportarPlanGuia(t);
   alvo.querySelector(`[data-exp-det="${t}"]`).onclick = () => exportarDetGuia(t);
@@ -1838,72 +2051,110 @@ function estruturaGuia(t) {
     <div class="gradeAnalise">
       <div class="cartao mini"><h3 class="tituloGraf">${T.rosca}</h3><div id="g_rosca_${t}"></div>
   ${t === "notas" ? "" : `<div class="cabGraf" style="margin-top:16px"><h3 class="tituloGraf">Custo planejado materiais por gerência (GA)</h3>
-  <button class="sec mini2" data-exp-ga="${t}">Exportar CSV</button></div>
+  <button class="sec mini2" data-exp-ga="${t}">Exportar Excel</button></div>
   <div class="tabWrap" style="max-height:300px" id="g_ga_${t}"></div>`}</div>
       <div class="cartao mini"><div class="cabGraf"><h3 class="tituloGraf">Correspondências fortes e prováveis por planejador</h3>
-        <button class="sec mini2" data-exp-plan="${t}">Exportar CSV</button></div>
+        <button class="sec mini2" data-exp-plan="${t}">Exportar Excel</button></div>
         <div class="tabWrap" style="max-height:420px" id="g_plan_${t}"></div></div>
     </div>
     <div class="cartao mini"><h3 class="tituloGraf">${T.col}</h3><div id="g_col_${t}"></div></div>
     <div class="cartao mini"><div class="cabGraf"><h3 class="tituloGraf">${T.det}</h3>
-      <button class="sec mini2" data-exp-det="${t}">Exportar CSV (filtrado)</button></div>
+      <button class="sec mini2" data-exp-det="${t}">Exportar Excel (filtrado)</button></div>
       <div class="tabWrap" id="g_det_${t}"></div><div class="pag" id="g_pag_${t}"></div></div>`;
   ligarFiltros(t);
   renderGuia(t);
 }
+const ROT_SEL = { status: "Status", plan: "Planejador", ga: "GA" };
 function renderGuia(t) {
-  const filtradas = aplicarFiltros(t), R = resumoGuia(filtradas), T = TITULOS_GUIA[t];
-  G[t].filtradas = filtradas; G[t].resumo = R;
-  document.getElementById("g_rosca_" + t).innerHTML = svgRosca(R.rosca, R.total, T.un);
-  document.getElementById("g_plan_" + t).innerHTML = htmlTabelaPlan(R.tabela);
-  document.getElementById("g_col_" + t).innerHTML = svgColunas100(R.tabela);
-  if (t !== "notas") { G[t].custoGA = custoPorGA(filtradas); document.getElementById("g_ga_" + t).innerHTML = htmlCustoGA(G[t].custoGA); }
+  const T = TITULOS_GUIA[t], sel = G[t].sel;
+  const filtradas = aplicarFiltros(t);
+  const Rr = resumoGuia(sel.status ? aplicarFiltros(t, "status") : filtradas);
+  let Rp = sel.plan ? resumoGuia(aplicarFiltros(t, "plan")) : (sel.status ? resumoGuia(filtradas) : Rr);
+  const CH_P = [x => x.nome, x => x.f, x => x.p, x => x.t];
+  if (G[t].ordPlan) Rp = Object.assign({}, Rp, { tabela: ordenarLista(Rp.tabela, CH_P[G[t].ordPlan.col], G[t].ordPlan) });
+  G[t].filtradas = filtradas; G[t].resumo = Rp;
+  document.getElementById("g_rosca_" + t).innerHTML = svgRosca(Rr.rosca, Rr.total, T.un, sel.status);
+  document.getElementById("g_plan_" + t).innerHTML = htmlTabelaPlan(Rp.tabela, sel.plan, G[t].ordPlan);
+  document.getElementById("g_col_" + t).innerHTML = svgColunas100(Rp.tabela, sel.plan);
+  if (t !== "notas") {
+    const CH_G = [x => x.ga, x => x.qtd, x => x.custo];
+    G[t].custoGA = ordenarLista(custoPorGA(sel.ga ? aplicarFiltros(t, "ga") : filtradas), G[t].ordGA ? CH_G[G[t].ordGA.col] : null, G[t].ordGA);
+    document.getElementById("g_ga_" + t).innerHTML = htmlCustoGA(G[t].custoGA, sel.ga, G[t].ordGA);
+  }
   const nAtivos = FILTROS[t].filter(F => {
     const v = G[t].f[F.id];
     if (F.tipo === "sel") return !!v;
     const L = G[t].lim[F.id]; return !L.vazio && (v.de > L.mn || v.ate < L.mx);
   }).length;
-  document.getElementById("pfCont_" + t).textContent = fmtN(filtradas.length) + " de " + fmtN(G[t].linhas.length) + " registros" + (nAtivos ? " · " + nAtivos + " filtro(s) ativo(s)" : "");
+  const nSel = Object.values(sel).filter(Boolean).length;
+  document.getElementById("pfCont_" + t).textContent = fmtN(filtradas.length) + " de " + fmtN(G[t].linhas.length) + " registros" +
+    (nAtivos ? " · " + nAtivos + " filtro(s)" : "") + (nSel ? " · " + nSel + " seleção(ões) por clique" : "");
+  document.getElementById("selChips_" + t).innerHTML = nSel
+    ? Object.entries(sel).filter(([, v]) => v).map(([k, v]) => `<span class="chip">${ROT_SEL[k]}: <b>${escA(v)}</b><button data-xsel="${k}" title="Remover">✕</button></span>`).join("") +
+      `<button class="sec mini2" data-xlimpa="1">Limpar seleção</button>`
+    : `<span class="dicaClique">💡 Clique em fatias, colunas ou linhas das tabelas para filtrar as demais visões. Clique de novo para desfazer.</span>`;
   desenharDetGuia(t);
 }
+function linhasOrdenadas(t) {
+  const est = G[t], o = est.ord;
+  if (!o) return est.filtradas;
+  const c = est.ordCache;
+  if (c && c.ref === est.filtradas && c.col === o.col && c.dir === o.dir) return c.arr;
+  const d = DEF[t];
+  const arr = ordenarLista(est.filtradas, r => d.cel(r.l)[o.col], o);
+  est.ordCache = { ref: est.filtradas, col: o.col, dir: o.dir, arr };
+  return arr;
+}
 function desenharDetGuia(t) {
-  const d = DEF[t], dados = G[t].filtradas, por = 50;
+  const d = DEF[t], dados = linhasOrdenadas(t), por = 50, o = G[t].ord;
   const total = dados.length, paginas = Math.max(1, Math.ceil(total / por));
   if (G[t].pag > paginas) G[t].pag = paginas;
   const ini = (G[t].pag - 1) * por;
-  let html = "<table class='tab'><thead><tr>" + d.cab.map(h => "<th>" + h + "</th>").join("") + "</tr></thead><tbody>";
+  let html = "<table class='tab'><thead><tr>" + d.cab.map((h, i) => thOrd(h, i, o, "data-og='det'")).join("") + "</tr></thead><tbody>";
   for (const r of dados.slice(ini, ini + por))
     html += "<tr>" + d.cel(r.l).map((v, i) => i === d.iStatus ? "<td><span class='tag " + clsStatus(v) + "'>" + v + "</span></td>"
       : "<td" + (typeof v === "number" || /%$/.test(v) ? " class='num'" : (d.largas && d.largas.includes(i) ? " class='larga'" : "")) + ">" + (i === d.iCusto && typeof v === "number" ? "R$ " + v.toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : esc(v)) + "</td>").join("") + "</tr>";
   document.getElementById("g_det_" + t).innerHTML = html + "</tbody></table>";
   const pg = document.getElementById("g_pag_" + t);
-  pg.innerHTML = total === 0 ? "Nenhum registro" : "Exibindo " + (ini + 1) + "–" + Math.min(ini + por, total) + " de " + fmtN(total) +
-    " &nbsp; <button data-p='-1'>◀</button> Página " + G[t].pag + " / " + paginas + " <button data-p='1'>▶</button>";
-  pg.querySelectorAll("button").forEach(b => b.onclick = () => { const nv = G[t].pag + Number(b.dataset.p); if (nv >= 1 && nv <= paginas) { G[t].pag = nv; desenharDetGuia(t); } });
+  pg.innerHTML = (total === 0 ? "Nenhum registro" : "Exibindo " + (ini + 1) + "–" + Math.min(ini + por, total) + " de " + fmtN(total) +
+    " &nbsp; <button data-p='-1'>◀</button> Página " + G[t].pag + " / " + paginas + " <button data-p='1'>▶</button>") + htmlOrdInfo(o ? d.cab[o.col] : "", o, "data-ordlimpa='1'");
+  pg.querySelectorAll("button[data-p]").forEach(b => b.onclick = () => { const nv = G[t].pag + Number(b.dataset.p); if (nv >= 1 && nv <= paginas) { G[t].pag = nv; desenharDetGuia(t); } });
+  const bl = pg.querySelector("[data-ordlimpa]"); if (bl) bl.onclick = () => { G[t].ord = null; G[t].pag = 1; desenharDetGuia(t); };
 }
 
 /* ---------- Exportações ---------- */
-function descFiltros(t) {
-  return FILTROS[t].map(F => {
+function listaFiltros(t) {
+  const l = FILTROS[t].map(F => {
     const v = G[t].f[F.id];
-    if (F.tipo === "sel") return v ? F.rot + ": " + v : null;
+    if (F.tipo === "sel") return v ? [F.rot, v] : null;
     const L = G[t].lim[F.id];
-    return !L.vazio && (v.de > L.mn || v.ate < L.mx) ? F.rot + ": " + fmtFaixa(F, v.de) + " a " + fmtFaixa(F, v.ate) : null;
-  }).filter(Boolean).join(" | ") || "Sem filtros";
+    return !L.vazio && (v.de > L.mn || v.ate < L.mx) ? [F.rot, fmtFaixa(F, v.de) + " a " + fmtFaixa(F, v.ate)] : null;
+  }).filter(Boolean);
+  for (const [k, v] of Object.entries(G[t].sel || {})) if (v) l.push(["Seleção por clique — " + ROT_SEL[k], v]);
+  if (G[t].ord) l.push(["Ordenação do detalhamento", DEF[t].cab[G[t].ord.col] + " (" + descOrdem(G[t].ord) + ")"]);
+  if (G[t].ordPlan) l.push(["Ordenação por planejador", ["Planejador", "Corresp. forte", "Corresp. provável", "Total geral"][G[t].ordPlan.col] + " (" + descOrdem(G[t].ordPlan) + ")"]);
+  if (G[t].ordGA) l.push(["Ordenação por GA", ["Gerência (GA)", "Ordens", "Custo planejado materiais"][G[t].ordGA.col] + " (" + descOrdem(G[t].ordGA) + ")"]);
+  return l;
+}
+function descFiltros(t) { return listaFiltros(t).map(x => x[0] + ": " + x[1]).join(" | ") || "Sem filtros"; }
+function abaFiltros(t) {
+  const l = listaFiltros(t);
+  return { nome: "Filtros aplicados", semFiltro: true, matriz: [["Filtro", "Valor"]].concat(l.length ? l : [["Sem filtros", ""]]).concat([[], ["Registros exportados", G[t].filtradas.length], ["Gerado em", new Date().toLocaleString("pt-BR")]]) };
 }
 const PREF_GUIA = { notas: "Analise_notas_sem_planejamento_", oo: "Analise_ordens_x_ordens_", oe: "Analise_OMs_abertas_x_encerradas_" };
 function exportarPlanGuia(t) {
   const tab = G[t].resumo.tabela;
-  const m = [["Filtros aplicados", descFiltros(t)], [], ["Planejador", "Correspondência forte", "Correspondência provável", "Total geral"]];
+  const m = [["Planejador", "Correspondência forte", "Correspondência provável", "Total geral"]];
   let tf = 0, tp = 0;
   for (const x of tab) { m.push([x.nome, x.f, x.p, x.t]); tf += x.f; tp += x.p; }
   m.push(["Total geral", tf, tp, tf + tp]);
-  gerarCsv(m, PREF_GUIA[t] + "por_planejador_" + carimbo() + ".csv");
+  gerarXlsx([{ nome: "Por planejador", matriz: m, fmt: [null, "int", "int", "int"], totalUltima: true }, abaFiltros(t)], PREF_GUIA[t] + "por_planejador_" + carimbo() + ".xlsx");
 }
 function exportarDetGuia(t) {
-  const d = DEF[t];
-  const m = [d.cab].concat(G[t].filtradas.map(r => d.cel(r.l).map(v => typeof v === "string" ? v.replace(/^(\d+)\.(\d)%$/, "$1,$2%") : (typeof v === "number" ? String(v).replace(".", ",") : v))));
-  gerarCsv(m, PREF_GUIA[t] + "detalhamento_" + carimbo() + ".csv");
+  const d = DEF[t], fmt = [];
+  if (d.iCusto !== undefined) fmt[d.iCusto] = "moeda";
+  const m = [d.cab].concat(linhasOrdenadas(t).map(r => d.cel(r.l)));
+  gerarXlsx([{ nome: "Detalhamento", matriz: m, fmt }, abaFiltros(t)], PREF_GUIA[t] + "detalhamento_" + carimbo() + ".xlsx");
 }
 
 /* ---------- Montagem / navegação ---------- */
